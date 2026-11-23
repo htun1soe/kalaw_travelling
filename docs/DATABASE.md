@@ -17,6 +17,14 @@ flowchart LR
 
 One listing can have several contacts and photos. Both child tables reference `housing.id` and use `ON DELETE CASCADE`. The API stores each photo's path in `housing_images.path` and serves the file under `/storage/`. [Housing controller](../backend/app/Http/Controllers/Api/HousingController.php)
 
+## Public home traffic
+
+The public React app records a page view when a visitor opens `/`, `/home`, or a path under `/home/`. The homepage aliases share the reporting path `/home`. Reloads count as views. Changing a query string, jumping to a section on the same page, and opening `/testing/` do not add views. Browsers with Do Not Track, Global Privacy Control, or unavailable local storage skip tracking.
+
+The browser keeps a random visitor ID in first-party local storage and sends a new event ID for each view to `POST /api/analytics/home-views`. Laravel stores the event ID, a keyed hash of the visitor ID, the page path, and the server's UTC timestamp in `kalaw_db.home_page_views`. A unique index on the event ID prevents a retry from adding another view. The table has no relationship to user accounts.
+
+The session-protected `GET /api/admin/overview` groups views by browser. The first view starts a visit, as does the next view after a gap of at least 30 minutes. The Overview reports unique browsers with activity, visits started, and page views for the selected calendar period in Myanmar time. Daily groups visits by hour, Monthly by day, and Yearly by month. The chart plots zero for elapsed intervals with no visit starts and leaves future intervals blank. All totals and tables follow the same period. A visit that crosses midnight counts on its start date. Expand a browser ID to see its ten most-viewed paths and the number of views on each. A new device, browser profile, or cleared site storage receives a new visitor ID.
+
 ## Keep the documentation current
 
 Local Laravel migrations and rollbacks refresh both the table guide and the diagram. To pick up changes made directly in MySQL Workbench or another SQL client, keep the Laravel scheduler running in a terminal. It checks both schemas once a minute and writes each file only when its content changes.

@@ -9,7 +9,7 @@ function App() {
           <span>🏔️</span> Kalaw<span className="logo-accent">Traveling</span>
         </a>
         <div className="nav-links">
-          <a href="#home">Home</a>
+          <a href="/home">Home</a>
           <a href="#explore">Explore</a>
         </div>
         <a className="nav-button" href="#explore">Discover More</a>

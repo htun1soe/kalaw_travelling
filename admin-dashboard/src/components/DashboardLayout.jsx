@@ -72,7 +72,7 @@ export default function DashboardLayout({ user, onSignOut }) {
           <span className="topbar__status"><span />{user.preview ? 'Preview mode' : 'Super-admin workspace'}</span>
         </header>
         <main className="workspace" id="main-content">
-          <div className="preview-notice"><Icon name="edit" size={15} /><span>Content preview <span className="preview-notice__detail">— sample content and edits stay in this tab until you reload.</span></span></div>
+          {currentSection && currentSection.id !== 'housing' && <div className="preview-notice"><Icon name="edit" size={15} /><span>Content preview <span className="preview-notice__detail">— sample content and edits stay in this tab until you reload.</span></span></div>}
           {error && <p className="notice notice--error" role="alert">{error}</p>}
           <Outlet context={{ records, setRecords }} />
         </main>

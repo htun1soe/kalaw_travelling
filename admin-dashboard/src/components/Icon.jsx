@@ -3,6 +3,7 @@ const paths = {
   gallery: 'M3 3h18v18H3z M3 16l5-5 5 5 3-3 5 5 M8 7h.01',
   stories: 'M4 3h16v18H4z M8 7h8 M8 11h8 M8 15h5',
   trending: 'M3 17l6-6 4 4 8-10 M15 5h6v6',
+  visitors: 'M15 21v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M16 3.5a4 4 0 0 1 0 7.5 M21 21v-2a5 5 0 0 0-4-4.9',
   housing: 'M3 10l9-7 9 7v11H3z M9 21v-8h6v8',
   arrow: 'M4 12h16 M14 6l6 6-6 6',
   plus: 'M12 5v14 M5 12h14',

@@ -11,6 +11,7 @@ The default Laravel connection stores the content visitors can browse, regular u
 | `cache` | With the database cache store, Laravel saves a value under a cache key and uses the expiration time to decide whether it is still usable. The example local setup uses file caching. |
 | `cache_locks` | The database cache store uses a lock key, owner token, and expiry to coordinate workers competing for the same lock. A lock can exist independently of any cached value. |
 | `failed_jobs` | A failure record written when a queued job fails permanently and database failure logging is enabled. It preserves the job UUID, connection, queue, payload, and exception so a developer can inspect or retry it. |
+| `home_page_views` | One public home page view. The super-admin Overview groups views by anonymous browser and starts a new visit after 30 minutes between views. |
 | `housing` | One property listing for sale or rent. Super-admins edit it through `/api/admin/housing`. The public `/api/housing` endpoints return each listing with zero or more contacts and photos. Deleting a listing also deletes its contact and photo rows. |
 | `housing_contact` | One person to contact about a listing, with a name, phone number, and optional address. When the editor saves a listing, the API replaces its contact rows with the submitted list. |
 | `housing_images` | One uploaded photo belonging to a listing. The row stores the path on Laravel’s public disk. The API turns the path into a `/storage/` URL and removes the file when an admin deletes the photo or listing. |

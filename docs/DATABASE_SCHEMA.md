@@ -12,7 +12,7 @@ flowchart LR
         t1["housing"]
         t0["housing_contact"]
         t2["housing_images"]
-        other0["cache · cache_locks<br/>failed_jobs · job_batches<br/>jobs · migrations<br/>password_reset_tokens · personal_access_tokens<br/>sessions · users"]
+        other0["cache · cache_locks<br/>failed_jobs · home_page_views<br/>job_batches · jobs<br/>migrations · password_reset_tokens<br/>personal_access_tokens · sessions<br/>users"]
     end
     subgraph db1["kalaw_admins"]
         other1["super_admin"]
@@ -23,7 +23,7 @@ flowchart LR
 
 PK = primary key. FK = foreign key.
 
-## `kalaw_db` · 13 tables
+## `kalaw_db` · 14 tables
 
 ### `cache`
 
@@ -52,6 +52,16 @@ PK = primary key. FK = foreign key.
 | `payload` | `longtext` | No |  |
 | `exception` | `longtext` | No |  |
 | `failed_at` | `timestamp` | No |  |
+
+### `home_page_views`
+
+| Column | SQL type | Nullable | Key |
+| --- | --- | --- | --- |
+| `id` | `bigint(20) unsigned` | No | PK |
+| `event_id` | `uuid` | No |  |
+| `visitor_key` | `char(64)` | No |  |
+| `path` | `varchar(512)` | No |  |
+| `viewed_at` | `datetime` | No |  |
 
 ### `housing`
 

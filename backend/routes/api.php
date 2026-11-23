@@ -1,12 +1,16 @@
 <?php
 
+use App\Http\Controllers\Api\HomePageViewController;
 use App\Http\Controllers\Api\HousingController;
 use App\Http\Controllers\Api\TestingController;
+use App\SuperAdmin\OverviewController;
 use App\SuperAdmin\SessionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/testing', TestingController::class);
 Route::get('/testing/database', [TestingController::class, 'database']);
+Route::post('/analytics/home-views', HomePageViewController::class)->middleware('throttle:120,1');
+Route::get('/admin/overview', OverviewController::class)->middleware(['web', 'auth:superadmin', 'can:access-super-admin']);
 
 Route::middleware('web')->prefix('auth')->controller(SessionController::class)->group(function () {
     Route::get('/csrf', 'csrf');
