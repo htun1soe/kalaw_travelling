@@ -71,9 +71,9 @@ export const headerNav = [
 ].map((to) => pages.find((item) => item.to === to));
 export const additionalNav = pages.filter((item) => !headerNav.includes(item));
 
-/** Old home-page section anchors (#explore etc.) now live on their own pages. */
+/** Redirect legacy home-page anchors to their current destinations. */
 export const legacySectionRedirects = {
-  explore: "/destinations",
+  trending: "/#explore",
   stories: "/destinations",
   "seasonal-events": "/this-month",
   stays: "/stays",

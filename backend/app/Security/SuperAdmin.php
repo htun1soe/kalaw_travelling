@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SuperAdmin;
+namespace App\Security;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;

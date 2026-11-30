@@ -6,20 +6,21 @@ import { trendingGuides, sectionTitle, textLink } from "../../data/home.js";
 import { GuideCard } from "../catalog/GuideCard.jsx";
 export function TrendingSection({
   items = trendingGuides,
-  title = "Trending in Kalaw",
-  description = "Our picks for highland trails, local flavors, and cultural highlights.",
-  moreHref = "/destinations",
-  moreLabel = "All destinations",
+  title = "Explore Kalaw",
+  description,
+  moreHref = "/explore",
+  moreLabel = "Explore all",
+  children,
 } = {}) {
   return (
     <section
-      id="trending"
-      aria-labelledby="trending-heading"
-      className={cn(container, "pt-12 pb-20 sm:pt-16 sm:pb-24")}
+      id="explore"
+      aria-labelledby="explore-heading"
+      className={cn(container, "explore pt-12 pb-20 sm:pt-16 sm:pb-24")}
     >
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
-          <h2 id="trending-heading" className={sectionTitle}>
+          <h2 id="explore-heading" className={sectionTitle}>
             {title}
           </h2>
           {description && <p className="mt-3 text-base text-muted-foreground">{description}</p>}
@@ -33,6 +34,7 @@ export function TrendingSection({
           <GuideCard key={guide.slug} guide={guide} />
         ))}
       </div>
+      {children}
     </section>
   );
 }

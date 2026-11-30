@@ -3,8 +3,8 @@
 use App\Http\Controllers\Api\HomePageViewController;
 use App\Http\Controllers\Api\HousingController;
 use App\Http\Controllers\Api\TestingController;
+use App\Security\SessionController;
 use App\SuperAdmin\OverviewController;
-use App\SuperAdmin\SessionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/testing', TestingController::class);
@@ -16,7 +16,7 @@ Route::middleware('web')->prefix('auth')->controller(SessionController::class)->
     Route::get('/csrf', 'csrf');
     Route::post('/login', 'login')->middleware('throttle:super-admin-login');
     Route::get('/me', 'me')->middleware(['auth:superadmin', 'can:access-super-admin']);
-    Route::post('/logout', 'logout')->middleware('auth:superadmin');
+    Route::post('/logout', 'logout')->middleware(['auth:superadmin', 'can:access-super-admin']);
 });
 
 // Public, read-only: used by the client site.

@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use App\SuperAdmin\SuperAdmin;
+use App\Security\SuperAdmin;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;

@@ -2,7 +2,8 @@
 
 namespace App\Providers;
 
-use App\SuperAdmin\SuperAdmin;
+use App\Security\LoginRateLimiter;
+use App\Security\SuperAdmin;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -34,7 +35,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('access-super-admin', fn (Authenticatable $user): bool => $user instanceof SuperAdmin && $user->canAccessDashboard());
         Gate::before(fn (Authenticatable $user): ?bool => $user instanceof SuperAdmin ? $user->canAccessDashboard() : null);
 
-        RateLimiter::for('super-admin-login', fn (Request $request) => Limit::perMinute(5)->by($request->ip() ?? 'unknown'));
+        RateLimiter::for('super-admin-login', fn (Request $request) => Limit::perMinute(config('superadmin.login.per_ip_per_minute'))
+            ->by($request->ip() ?? 'unknown')
+            ->response(fn (Request $request, array $headers) => LoginRateLimiter::response($headers)));
     }
 
     /**

@@ -73,6 +73,7 @@ export default function App() {
   const destination = typeof from === 'string' && /^\/dashboard(?:\/|$)/.test(from) ? from : '/dashboard'
   return (
     <Routes>
+      <Route path="/logins" element={<Navigate to="/login" state={location.state} replace />} />
       <Route path="/login" element={session.user ? <Navigate to={destination} replace /> : (
         <LoginPage onSignIn={signIn} notice={notice} onPreview={() => {
           setNotice('')

@@ -40,6 +40,7 @@ export { SiteFooter } from "./components/layout/SiteFooter.jsx";
 export { Brand } from "./components/layout/Brand.jsx";
 export { HeroSection } from "./components/home/HeroSection.jsx";
 export { HeroGallery } from "./components/gallery/HeroGallery.jsx";
+export { TrendingGallery } from "./components/gallery/TrendingGallery.jsx";
 export { TravelSearch } from "./components/home/TravelSearch.jsx";
 export { SearchSection } from "./components/home/SearchSection.jsx";
 export { TrendingSection } from "./components/home/TrendingSection.jsx";

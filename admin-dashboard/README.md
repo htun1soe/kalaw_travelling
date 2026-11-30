@@ -36,6 +36,8 @@ Deploy `dist/` at the root of the dashboard's own HTTPS origin. Serve `index.htm
 
 ## Session API
 
+The Laravel session expires after 30 idle minutes through SESSION_LIFETIME=30. Requests that use the session renew that timeout. On the next private API request after expiry, the dashboard returns to sign-in. Successful login rotates the session ID, and logout invalidates the session. [Session management](../docs/SESSIONS.md)
+
 The browser uses same-origin `/api` requests. Vite proxies them to `API_PROXY_TARGET` during development, defaulting to `http://127.0.0.1:8000`. The dashboard sends session cookies and the `X-CSRF-TOKEN` header for writes. [Vite config](vite.config.js), [API client](src/services/api.js).
 
 | Endpoint | Expected response |
@@ -46,3 +48,26 @@ The browser uses same-origin `/api` requests. Vite proxies them to `API_PROXY_TA
 | `POST /api/auth/logout` | `204` after ending the session |
 
 Use `auth:superadmin` and `can:access-super-admin` for future dashboard-only API routes. For venue-scoped actions, use Laravel policies that check the user's restaurant or hotel assignments. Super-admins pass these policy checks across the app.
+
+## Login attempt protection
+
+[Security implementation and verification](../docs/SECURITY.md)
+
+The login form at /login also opens through /logins. It posts username and password to POST /api/auth/login through the existing session and CSRF flow.
+
+Laravel limits all login submissions to five per minute per IP. Five failed attempts for one normalized username within five minutes start a 60-second account cooldown across IPs. Unknown usernames and incorrect passwords receive the same failure message. A successful sign-in clears the account's failure history. Blocked requests return HTTP 429 with Retry-After. Requests during a cooldown keep its original expiry.
+
+Configure these values in backend/.env, then refresh Laravel's configuration cache when configuration caching is used.
+
+```dotenv
+SUPER_ADMIN_LOGIN_PER_IP_PER_MINUTE=5
+SUPER_ADMIN_LOGIN_ACCOUNT_MAX_FAILURES=5
+SUPER_ADMIN_LOGIN_ACCOUNT_WINDOW_SECONDS=300
+SUPER_ADMIN_LOGIN_ACCOUNT_COOLDOWN_SECONDS=60
+```
+
+The limiter uses Laravel's configured cache and atomic account locks. Deployments with multiple Laravel instances need a shared cache store for cross-instance counters and locks.
+
+The form disables submission while a request is pending or a server-specified countdown is active. When the countdown expires, the user can submit again manually. Laravel enforces the limits for direct API requests as well.
+
+Private session and admin APIs require both auth:superadmin and can:access-super-admin. The CSRF and credential-check endpoints provide the entry points for a signed-out user.

@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Film, Info, Mountain, X } from "lucide-react";
 import { useKalaw } from "../../providers/KalawProvider.jsx";
 export const GalleryLightboxModal = () => {
   const { galleryState, closeGallery, openItemModal, t } = useKalaw();
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const thumbnailStripRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [failedMap, setFailedMap] = useState({});
   useEffect(() => {
@@ -12,21 +15,53 @@ export const GalleryLightboxModal = () => {
     }
   }, [galleryState]);
   useEffect(() => {
-    if (!galleryState) return;
+    thumbnailStripRef.current
+      ?.querySelector('[aria-pressed="true"]')
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [galleryState, activeIndex]);
+  useEffect(() => {
+    if (!galleryState?.media.length) return;
     const total = galleryState.media.length;
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
         closeGallery();
-      } else if (e.key === "ArrowRight") {
-        setActiveIndex((prev) => (prev + 1) % total);
-      } else if (e.key === "ArrowLeft") {
-        setActiveIndex((prev) => (prev - 1 + total) % total);
+      } else if (event.key === "Tab") {
+        const controls = dialogRef.current.querySelectorAll(
+          'button:not([disabled]), a[href], video[controls], [tabindex="0"]',
+        );
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      } else if (event.target.tagName !== "VIDEO") {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          setActiveIndex((prev) => (prev + 1) % total);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          setActiveIndex((prev) => (prev - 1 + total) % total);
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
   }, [galleryState, closeGallery]);
-  if (!galleryState) return null;
+  if (!galleryState?.media.length) return null;
   const items = galleryState.media;
   const safeIdx = activeIndex >= items.length ? 0 : activeIndex;
   const current = items[safeIdx];
@@ -34,9 +69,10 @@ export const GalleryLightboxModal = () => {
   return (
     <div
       className="fixed inset-0 z-[70] bg-catalog-shadow/95 backdrop-blur-sm text-catalog-alabaster flex flex-col justify-between p-4 md:p-8"
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`${galleryState.title} Gallery`}
+      aria-label={galleryState.title}
       onClick={closeGallery}
     >
       {/* Top Bar */}
@@ -56,7 +92,7 @@ export const GalleryLightboxModal = () => {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <span className="text-xs text-catalog-sand tabular-nums">
+          <span aria-live="polite" aria-atomic="true" className="text-sm text-catalog-sand tabular-nums">
             {safeIdx + 1} / {items.length}
           </span>
           {galleryState.item && (
@@ -71,6 +107,7 @@ export const GalleryLightboxModal = () => {
           )}
           <button
             type="button"
+            ref={closeButtonRef}
             onClick={closeGallery}
             aria-label={t.actions.closeModal}
             className="p-2.5 border border-catalog-alabaster/25 text-catalog-alabaster hover:bg-catalog-alabaster hover:text-catalog-forest transition-colors cursor-pointer"
@@ -124,7 +161,7 @@ export const GalleryLightboxModal = () => {
             <img
               key={current.src}
               src={current.src}
-              alt={current.caption || galleryState.title}
+              alt={current.alt || current.caption || galleryState.title}
               referrerPolicy="no-referrer"
               onError={() =>
                 setFailedMap((prev) => ({
@@ -157,7 +194,10 @@ export const GalleryLightboxModal = () => {
 
       {/* Thumbnail Strip */}
       <div
-        className="max-w-[900px] w-full mx-auto pt-3 border-t border-catalog-brass-light/20 flex items-center justify-center gap-2.5 overflow-x-auto"
+        ref={thumbnailStripRef}
+        role="group"
+        aria-label="Gallery thumbnails"
+        className="max-w-[900px] w-full mx-auto pt-3 border-t border-catalog-brass-light/20 flex items-center justify-start gap-2.5 overflow-x-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {items.map((item, idx) => {
@@ -167,6 +207,8 @@ export const GalleryLightboxModal = () => {
             <button
               key={idx}
               type="button"
+              aria-label={`View photo ${idx + 1}: ${item.caption || galleryState.title}`}
+              aria-pressed={isActive}
               onClick={() => setActiveIndex(idx)}
               className={`relative w-20 h-14 shrink-0 overflow-hidden border transition-all cursor-pointer ${isActive ? "border-catalog-brass-light opacity-100 scale-105" : "border-catalog-alabaster/25 opacity-55 hover:opacity-90"}`}
             >

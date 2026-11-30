@@ -1,13 +1,16 @@
 import { heroPhotos } from "../../data/heroPhotos.js";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../utils/cn.js";
 const arrowButton =
   "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center border border-primary/15 bg-catalog-linen/90 text-primary shadow-sm transition-colors hover:bg-catalog-linen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft";
 export function HeroGallery({
   photos = heroPhotos,
   label = "Kalaw photo gallery",
+  onOpenPhoto,
+  aspectClassName = "aspect-[16/10]",
+  thumbnailLayout = "grid",
   className,
 } = {}) {
   const [active, setActive] = useState(0);
@@ -16,6 +19,17 @@ export function HeroGallery({
   const photo = photos[index];
   const photoId = useId();
   const instructionsId = useId();
+  const thumbnailsRef = useRef(null);
+  useEffect(() => {
+    const strip = thumbnailsRef.current;
+    const selected = strip?.querySelector('[aria-pressed="true"]');
+    if (thumbnailLayout === "strip" && selected) {
+      strip.scrollTo({
+        left: Math.max(0, selected.offsetLeft - (strip.clientWidth - selected.clientWidth) / 2),
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
+  }, [index, thumbnailLayout, reducedMotion]);
   if (!photo) return null;
   function changePhoto(direction) {
     setActive(
@@ -45,7 +59,7 @@ export function HeroGallery({
         Use the left and right arrow keys, swipe the photo, or select a thumbnail to browse.
       </p>
       <div className="overflow-hidden border border-gold-soft/40 bg-catalog-cypress/90 shadow-luxe">
-        <div id={photoId} className="relative aspect-[16/10] overflow-hidden bg-deep">
+        <div id={photoId} className={cn("relative overflow-hidden bg-deep", aspectClassName)}>
           <AnimatePresence initial={false}>
             <motion.img
               key={`${photo.src}-${index}`}
@@ -77,15 +91,28 @@ export function HeroGallery({
               }}
               style={{
                 touchAction: "pan-y",
+                objectPosition: photo.position ?? "center",
               }}
               className="absolute inset-0 size-full cursor-grab object-cover active:cursor-grabbing"
             />
           </AnimatePresence>
+          {onOpenPhoto && (
+            <button
+              type="button"
+              aria-label="Expand current gallery photo"
+              aria-haspopup="dialog"
+              onClick={() => onOpenPhoto(index)}
+              className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full border border-white/35 bg-catalog-forest/60 text-white backdrop-blur-sm transition-colors hover:bg-catalog-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft"
+            >
+              <Maximize2 aria-hidden="true" className="size-5" />
+            </button>
+          )}
           {photos.length > 1 && (
             <>
               <button
                 type="button"
                 aria-label="Previous gallery photo"
+                aria-controls={photoId}
                 onClick={() => changePhoto(-1)}
                 className={cn(arrowButton, "left-2.5")}
               >
@@ -94,6 +121,7 @@ export function HeroGallery({
               <button
                 type="button"
                 aria-label="Next gallery photo"
+                aria-controls={photoId}
                 onClick={() => changePhoto(1)}
                 className={cn(arrowButton, "right-2.5")}
               >
@@ -118,8 +146,16 @@ export function HeroGallery({
 
       {photos.length > 1 && (
         <div
-          className="grid gap-2"
-          style={{ gridTemplateColumns: `repeat(${Math.min(photos.length, 5)}, minmax(0, 1fr))` }}
+          ref={thumbnailsRef}
+          className={cn(
+            "relative gap-2",
+            thumbnailLayout === "strip" ? "flex overflow-x-auto py-1" : "grid",
+          )}
+          style={
+            thumbnailLayout === "strip"
+              ? undefined
+              : { gridTemplateColumns: `repeat(${Math.min(photos.length, 5)}, minmax(0, 1fr))` }
+          }
           role="group"
           aria-label="Choose a gallery photo"
         >
@@ -136,6 +172,7 @@ export function HeroGallery({
                 index === photoIndex
                   ? "border-deep-foreground"
                   : "border-deep-foreground/25 opacity-70 hover:opacity-100",
+                thumbnailLayout === "strip" && "w-24 shrink-0 sm:w-28",
               )}
             >
               <img
@@ -143,6 +180,7 @@ export function HeroGallery({
                 alt=""
                 width={120}
                 height={90}
+                loading="lazy"
                 draggable={false}
                 className="size-full object-cover"
               />

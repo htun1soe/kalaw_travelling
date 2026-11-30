@@ -1,6 +1,6 @@
 # Kalaw Travelling
 
-[Database flow and local setup](docs/DATABASE.md) · [Table purposes and relationships](docs/DATABASE_TABLES.md) · [Schema diagram and column reference](docs/DATABASE_SCHEMA.md)
+[Database flow and local setup](docs/DATABASE.md) · [Table purposes and relationships](docs/DATABASE_TABLES.md) · [Schema diagram and column reference](docs/DATABASE_SCHEMA.md) · [Admin login security](docs/SECURITY.md) · [Session management](docs/SESSIONS.md)
 
 ## Progress on November 20, 2026
 

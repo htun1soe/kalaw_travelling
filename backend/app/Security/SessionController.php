@@ -1,12 +1,13 @@
 <?php
 
-namespace App\SuperAdmin;
+namespace App\Security;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 
 class SessionController extends Controller
@@ -17,24 +18,37 @@ class SessionController extends Controller
             ->header('Cache-Control', 'no-store');
     }
 
-    public function login(Request $request, DevelopmentAccount $developmentAccount): JsonResponse
+    public function login(Request $request, DevelopmentAccount $developmentAccount, LoginRateLimiter $limiter): JsonResponse
     {
         $credentials = $request->validate([
             'username' => ['required', 'string', 'alpha_dash:ascii', 'max:64'],
             'password' => ['required', 'string', 'max:72'],
         ]);
+        $username = Str::lower($credentials['username']);
 
-        $password = $credentials['password'];
-        $login = [
-            'username' => Str::lower($credentials['username']),
-            'password' => $password,
-        ];
-        if (! $developmentAccount->sync()) {
-            $login['managed_by_env'] = null;
-        }
+        $authenticated = $limiter->attempt($username, function () use ($credentials, $username, $developmentAccount): bool {
+            $password = $credentials['password'];
+            $login = ['username' => $username, 'password' => $password];
+            if (! $developmentAccount->sync()) {
+                $login['managed_by_env'] = null;
+            }
 
-        if (strlen($password) > 72 || str_contains($password, "\0") || ! Auth::guard('superadmin')->attempt($login)) {
-            return response()->json(['message' => 'Username or password is incorrect.'], 401);
+            $guard = Auth::guard('superadmin');
+            if (strlen($password) > 72 || str_contains($password, "\0") || ! $guard->attempt($login)) {
+                return false;
+            }
+            if (Gate::forUser($guard->user())->denies('access-super-admin')) {
+                $guard->logout();
+
+                return false;
+            }
+
+            return true;
+        });
+
+        if (! $authenticated) {
+            return response()->json(['message' => 'Invalid email or password.'], 401)
+                ->header('Cache-Control', 'no-store');
         }
 
         $request->session()->regenerate();

@@ -2,10 +2,18 @@ const baseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 export const SESSION_EXPIRED = 'admin:session-expired'
 
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, retryAfter = null) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.retryAfter = null
+    const value = String(retryAfter ?? '').trim()
+    if (/^\d+$/.test(value) && Number.isFinite(Number(value))) {
+      this.retryAfter = Number(value)
+    } else if (value) {
+      const deadline = Date.parse(value)
+      if (Number.isFinite(deadline)) this.retryAfter = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+    }
   }
 }
 
@@ -29,7 +37,7 @@ export async function apiRequest(path, options = {}) {
     const csrf = await readResponse(csrfResponse)
     if (!csrfResponse.ok || !csrf?.token) {
       if (csrfResponse.status === 401) window.dispatchEvent(new Event(SESSION_EXPIRED))
-      throw new ApiError('Could not prepare a secure request. Please try again.', csrfResponse.status)
+      throw new ApiError('Could not prepare a secure request. Please try again.', csrfResponse.status, csrfResponse.headers.get('Retry-After'))
     }
     headers.set('X-CSRF-TOKEN', csrf.token)
   }
@@ -39,7 +47,7 @@ export async function apiRequest(path, options = {}) {
     if (response.status === 401 && !['/api/auth/login', '/api/auth/me'].includes(path)) {
       window.dispatchEvent(new Event(SESSION_EXPIRED))
     }
-    throw new ApiError(data?.message || data?.detail || 'The request could not be completed.', response.status)
+    throw new ApiError(data?.message || data?.detail || 'The request could not be completed.', response.status, response.headers.get('Retry-After'))
   }
   return data
 }

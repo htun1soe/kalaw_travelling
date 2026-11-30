@@ -524,6 +524,9 @@
   .kalaw-ui .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
   }
+  .kalaw-ui .mb-6 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
   .kalaw-ui .ml-1 {
     margin-left: var(--spacing);
   }
@@ -800,6 +803,9 @@
   .kalaw-ui .w-20 {
     width: calc(var(--spacing) * 20);
   }
+  .kalaw-ui .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
   .kalaw-ui .w-28 {
     width: calc(var(--spacing) * 28);
   }
@@ -889,6 +895,9 @@
   }
   .kalaw-ui .max-w-md {
     max-width: var(--container-md);
+  }
+  .kalaw-ui .max-w-none {
+    max-width: none;
   }
   .kalaw-ui .max-w-sm {
     max-width: var(--container-sm);
@@ -986,6 +995,9 @@
   }
   .kalaw-ui .justify-end {
     justify-content: flex-end;
+  }
+  .kalaw-ui .justify-start {
+    justify-content: flex-start;
   }
   .kalaw-ui .gap-1 {
     gap: var(--spacing);
@@ -1148,6 +1160,9 @@
   .kalaw-ui .justify-self-center {
     justify-self: center;
   }
+  .kalaw-ui .justify-self-stretch {
+    justify-self: stretch;
+  }
   .kalaw-ui .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1170,6 +1185,9 @@
   }
   .kalaw-ui .rounded-2xl {
     border-radius: calc(var(--radius) + 8px);
+  }
+  .kalaw-ui .rounded-3xl {
+    border-radius: calc(var(--radius) + 12px);
   }
   .kalaw-ui .rounded-\[1\.5rem\] {
     border-radius: 1.5rem;
@@ -1243,6 +1261,12 @@
     border-color: var(--background);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--background) 25%, transparent);
+    }
+  }
+  .kalaw-ui .border-catalog-alabaster\/35 {
+    border-color: var(--background);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--background) 35%, transparent);
     }
   }
   .kalaw-ui .border-catalog-brass {
@@ -1461,6 +1485,12 @@
   .kalaw-ui .border-transparent {
     border-color: transparent;
   }
+  .kalaw-ui .border-white\/35 {
+    border-color: color-mix(in srgb, #fff 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 35%, transparent);
+    }
+  }
   .kalaw-ui .border-white\/55 {
     border-color: color-mix(in srgb, #fff 55%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1555,6 +1585,12 @@
     background-color: var(--navy-900);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--navy-900) 55%, transparent);
+    }
+  }
+  .kalaw-ui .bg-catalog-forest\/60 {
+    background-color: var(--navy-900);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--navy-900) 60%, transparent);
     }
   }
   .kalaw-ui .bg-catalog-graphite\/10 {
@@ -3023,6 +3059,9 @@
     .kalaw-ui .sm\:-mt-24 {
       margin-top: calc(var(--spacing) * -24);
     }
+    .kalaw-ui .sm\:mt-20 {
+      margin-top: calc(var(--spacing) * 20);
+    }
     .kalaw-ui .sm\:block {
       display: block;
     }
@@ -3031,6 +3070,9 @@
     }
     .kalaw-ui .sm\:inline-flex {
       display: inline-flex;
+    }
+    .kalaw-ui .sm\:aspect-\[16\/9\] {
+      aspect-ratio: 16/9;
     }
     .kalaw-ui .sm\:h-20 {
       height: calc(var(--spacing) * 20);
@@ -3046,6 +3088,9 @@
     }
     .kalaw-ui .sm\:w-24 {
       width: calc(var(--spacing) * 24);
+    }
+    .kalaw-ui .sm\:w-28 {
+      width: calc(var(--spacing) * 28);
     }
     .kalaw-ui .sm\:w-\[46\%\] {
       width: 46%;
@@ -3227,6 +3272,9 @@
     .kalaw-ui .md\:justify-self-end {
       justify-self: flex-end;
     }
+    .kalaw-ui .md\:justify-self-stretch {
+      justify-self: stretch;
+    }
     .kalaw-ui .md\:p-5 {
       padding: calc(var(--spacing) * 5);
     }
@@ -3346,6 +3394,9 @@
     .kalaw-ui .lg\:hidden {
       display: none;
     }
+    .kalaw-ui .lg\:aspect-\[21\/9\] {
+      aspect-ratio: 21/9;
+    }
     .kalaw-ui .lg\:h-\[360px\] {
       height: 360px;
     }
@@ -3404,6 +3455,9 @@
     }
     .kalaw-ui .lg\:overflow-visible {
       overflow: visible;
+    }
+    .kalaw-ui .lg\:p-8 {
+      padding: calc(var(--spacing) * 8);
     }
     .kalaw-ui .lg\:px-0 {
       padding-inline: 0px;

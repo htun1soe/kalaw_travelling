@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Brand from '../components/Brand.jsx'
 import Icon from '../components/Icon.jsx'
 import hills from '../assets/shan-hills.webp'
@@ -8,10 +8,10 @@ const photoSource = 'https://commons.wikimedia.org/wiki/File:Pangetkon,_Shan_Hil
 
 function signInError(error) {
   switch (error.status) {
-    case 401: return 'Check your username and password, then try again.'
+    case 401:
+    case 422: return 'Invalid email or password.'
     case 419: return 'Your sign-in session expired. Please try again.'
-    case 422: return 'Check your credentials. Usernames can contain letters, numbers, hyphens, and underscores.'
-    case 429: return 'Too many sign-in attempts. Wait a minute, then try again.'
+    case 429: return 'Too many login attempts. Please try again shortly.'
     default: return 'Unable to reach the sign-in service. Please try again shortly.'
   }
 }
@@ -22,17 +22,38 @@ export default function LoginPage({ onSignIn, onPreview, notice }) {
   const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [retryUntil, setRetryUntil] = useState(0)
+  const [now, setNow] = useState(Date.now)
+  const pendingRequest = useRef(false)
+  const remainingSeconds = Math.max(0, Math.ceil((retryUntil - now) / 1000))
+
+  useEffect(() => {
+    if (!retryUntil) return
+    const timer = window.setInterval(() => {
+      const currentTime = Date.now()
+      setNow(currentTime)
+      if (currentTime >= retryUntil) window.clearInterval(timer)
+    }, 250)
+    return () => window.clearInterval(timer)
+  }, [retryUntil])
 
   async function submit(event) {
     event.preventDefault()
-    if (submitting || isPreviewMode) return
+    if (pendingRequest.current || Date.now() < retryUntil || isPreviewMode) return
+    pendingRequest.current = true
     setSubmitting(true)
     setError('')
     try {
       await onSignIn(username.trim(), password)
     } catch (requestError) {
       setError(signInError(requestError))
+      if (requestError.status === 429 && requestError.retryAfter > 0) {
+        const currentTime = Date.now()
+        setNow(currentTime)
+        setRetryUntil(currentTime + requestError.retryAfter * 1000)
+      }
     } finally {
+      pendingRequest.current = false
       setSubmitting(false)
     }
   }
@@ -73,8 +94,13 @@ export default function LoginPage({ onSignIn, onPreview, notice }) {
                   </button>
                 </div>
               </div>
-              {error && <p className="notice notice--error" role="alert">{error}</p>}
-              <button className="button button--primary login__submit" type="submit" disabled={submitting}>
+              {(error || remainingSeconds > 0) && <p className="notice notice--error" role="alert">
+                {remainingSeconds > 0 ? 'Too many login attempts. Please try again shortly.' : error}
+              </p>}
+              {remainingSeconds > 0 && <p className="notice" role="status">
+                Try again in {remainingSeconds} {remainingSeconds === 1 ? 'second' : 'seconds'}.
+              </p>}
+              <button className="button button--primary login__submit" type="submit" disabled={submitting || remainingSeconds > 0}>
                 {submitting ? 'Signing in…' : 'Sign in'}<Icon name="arrow" size={18} />
               </button>
             </form>

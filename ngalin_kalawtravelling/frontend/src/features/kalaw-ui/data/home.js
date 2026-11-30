@@ -1,31 +1,32 @@
 import { CalendarDays, CarFront, Utensils } from "lucide-react";
-import { IMG_PAGODA_VIEWPOINT, IMG_PINE_TRAIL, IMG_SHAN_NOODLES } from "./catalog.js";
+import { IMG_BOUTIQUE_VILLA, IMG_PINE_TRAIL, IMG_VERANDA_DINING } from "./catalog.js";
 export const trendingGuides = [
   {
-    slug: "highland-trails",
-    title: "Walk the highland trails",
-    category: "Outdoors",
-    description:
-      "Follow pine-lined paths and open ridges around Mount Ohsi and Main Maye Mountain.",
+    slug: "places-to-visit",
+    href: "/destinations",
+    title: "Places to Visit",
+    category: "Destinations",
+    description: "Discover pine trails, mountain viewpoints, markets, and pagodas around Kalaw.",
     image: IMG_PINE_TRAIL,
     alt: "A footpath through a pine forest",
   },
   {
-    slug: "local-life",
-    title: "Spend a morning at Myoma Market",
-    category: "Local life",
-    description:
-      "Start in town with fresh produce, Shan flavors, and a walk through the market stalls.",
-    image: IMG_SHAN_NOODLES,
-    alt: "Shan noodles and tea served by a window",
+    slug: "restaurants",
+    href: "/dining",
+    title: "Restaurants",
+    category: "Dining",
+    description: "Find local restaurants, Shan food, cafes, and places to share a meal.",
+    image: IMG_VERANDA_DINING,
+    alt: "A restaurant veranda set for dining",
   },
   {
-    slug: "pagodas",
-    title: "Visit Kakku and Pindaya",
-    category: "Heritage",
-    description: "Explore Kakku’s rows of stupas and the sacred caves of Pindaya.",
-    image: IMG_PAGODA_VIEWPOINT,
-    alt: "Stupas overlooking misty hills",
+    slug: "hotels",
+    href: "/stays",
+    title: "Hotels",
+    category: "Stays",
+    description: "Browse hotels, boutique stays, and quiet retreats for your visit to Kalaw.",
+    image: IMG_BOUTIQUE_VILLA,
+    alt: "A boutique villa surrounded by greenery",
   },
 ];
 export const planningLinks = [
