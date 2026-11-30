@@ -1,16 +1,53 @@
-# React + Vite
+# Ngalin Kalaw frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A self-contained React and Vite app. Run commands from this directory.
 
-Currently, two official plugins are available:
+```sh
+npm ci
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Open [http://127.0.0.1:5176/](http://127.0.0.1:5176/). The fixed port identifies this app when several frontends are running.
 
-## React Compiler
+```text
+src/
+  App.jsx                 Site entry point
+  main.jsx                React bootstrap
+  index.css               App-wide browser defaults
+  features/kalaw-ui/
+    KalawSite.jsx         Providers, layout, overlays, and page assembly
+    KalawView.jsx         URL-to-page selection
+    components/           Shared UI grouped by purpose
+    pages/                Complete pages and catalogs
+    providers/            UI state and API callbacks
+    navigation/           Links and browser navigation
+    data/                 Sample catalog and content
+    i18n/                 English and Myanmar translations
+    assets/               Bundled images and videos
+    styles/               Tailwind source and CSS build script
+    styles.css            Compiled styles scoped to .kalaw-ui
+    utils/                Class and route helpers
+    index.js              Component exports
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+All UI dependencies are installed through this app's package.json. Import the feature with `./features/kalaw-ui/index.js` and its compiled stylesheet once in App.jsx.
 
-## Expanding the ESLint configuration
+The app runs with the bundled sample catalog. Authentication, bookings, reviews, and remote data changes require API callbacks passed to KalawSite. [UI integration details](src/features/kalaw-ui/read.md)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Language, guest favorites, and trip plans are saved in browser storage using the `ngalin-kalaw` prefix.
+
+## Build
+
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+The production files are written to dist/. Configure the production host to serve index.html for page routes such as /stays and /experiences.
+
+After changing Tailwind utility classes or the theme source, regenerate the scoped CSS before building.
+
+```sh
+npm run build:styles
+npm run build
+```
