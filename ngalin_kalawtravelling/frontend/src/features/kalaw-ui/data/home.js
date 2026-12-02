@@ -1,32 +1,31 @@
 import { CalendarDays, CarFront, Utensils } from "lucide-react";
-import { IMG_BOUTIQUE_VILLA, IMG_PINE_TRAIL, IMG_VERANDA_DINING } from "./catalog.js";
 export const trendingGuides = [
   {
     slug: "places-to-visit",
     href: "/destinations",
     title: "Places to Visit",
     category: "Destinations",
-    description: "Discover pine trails, mountain viewpoints, markets, and pagodas around Kalaw.",
-    image: IMG_PINE_TRAIL,
-    alt: "A footpath through a pine forest",
+    description: "Follow pine trails to hilltop pagodas and mountain viewpoints.",
+    image: new URL("../assets/images/explore/pagoda-viewpoint.webp", import.meta.url).href,
+    alt: "Golden and brick pagodas above a misty valley",
   },
   {
     slug: "restaurants",
     href: "/dining",
     title: "Restaurants",
     category: "Dining",
-    description: "Find local restaurants, Shan food, cafes, and places to share a meal.",
-    image: IMG_VERANDA_DINING,
-    alt: "A restaurant veranda set for dining",
+    description: "Shan noodles, teahouses and hillside cafés.",
+    image: new URL("../assets/images/explore/shan-noodles.webp", import.meta.url).href,
+    alt: "A bowl of Shan noodles and a teapot beside an open window",
   },
   {
     slug: "hotels",
     href: "/stays",
     title: "Hotels",
     category: "Stays",
-    description: "Browse hotels, boutique stays, and quiet retreats for your visit to Kalaw.",
-    image: IMG_BOUTIQUE_VILLA,
-    alt: "A boutique villa surrounded by greenery",
+    description: "Garden guesthouses and quiet lodges among the pines.",
+    image: new URL("../assets/images/explore/garden-villa.webp", import.meta.url).href,
+    alt: "A wooden lodge with a veranda overlooking a flower garden",
   },
 ];
 export const planningLinks = [
@@ -59,4 +58,4 @@ export const searchCategories = [
 ];
 export const sectionTitle = "text-[clamp(2.7rem,5.6vw,4.5rem)] text-catalog-forest";
 export const textLink =
-  "inline-flex min-h-11 items-center gap-2 text-sm font-bold text-catalog-forest underline decoration-catalog-brass/60 underline-offset-4 hover:decoration-current";
+  "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-primary/50 bg-card px-3 text-xs font-bold text-primary-hover hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition-colors sm:px-5 sm:text-sm";

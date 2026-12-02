@@ -6,29 +6,9 @@ import {
   Image as ImagePlaceholderIcon,
 } from "lucide-react";
 import { trendingDestinations } from "../../data/trendingDestinations.js";
+import { blurRevealVariants } from "../../utils/scrollReveal.js";
 
 const fallbackImage = new URL("../../assets/images/trending/fallback.svg", import.meta.url).href;
-
-const SPRING_TRANSITION = {
-  type: "spring",
-  stiffness: 100,
-  damping: 16,
-  mass: 0.75,
-  restDelta: 0.005,
-  duration: 0.3,
-};
-
-const blurChildVariants = {
-  hidden: {
-    opacity: 0,
-    filter: "blur(10px)",
-  },
-  visible: {
-    opacity: 1,
-    filter: "blur(0px)",
-    transition: SPRING_TRANSITION,
-  },
-};
 
 export function TrendingGallery({ items = trendingDestinations } = {}) {
   const prefersReducedMotion = useReducedMotion();
@@ -193,13 +173,13 @@ export function TrendingGallery({ items = trendingDestinations } = {}) {
           <motion.h3
             id="trending-gallery-heading"
             className="text-4xl md:text-[2.4rem] font-semibold tracking-tight text-foreground"
-            variants={prefersReducedMotion ? undefined : blurChildVariants}
+            variants={prefersReducedMotion ? undefined : blurRevealVariants}
           >
             Trending
           </motion.h3>
           <motion.p
             className="my-4 md:my-6 text-base md:text-lg text-muted-foreground"
-            variants={prefersReducedMotion ? undefined : blurChildVariants}
+            variants={prefersReducedMotion ? undefined : blurRevealVariants}
           >
             Explore featured destinations across Myanmar, from mountain trails to
             lakeside villages.

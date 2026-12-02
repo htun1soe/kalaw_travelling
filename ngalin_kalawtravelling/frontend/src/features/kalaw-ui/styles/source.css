@@ -449,6 +449,10 @@
   background-image: linear-gradient(90deg, var(--mist-strong) 0%, var(--mist-soft) 38%, transparent 73%);
 }
 
+@utility bg-explore-caption {
+  background-image: linear-gradient(to bottom, transparent, var(--shade-strong) 3.25rem, var(--shade-dense));
+}
+
 @utility bg-home-stay-shade {
   background: linear-gradient(180deg, transparent 20%, var(--shade-strong) 75%, var(--shade-dense));
 }
