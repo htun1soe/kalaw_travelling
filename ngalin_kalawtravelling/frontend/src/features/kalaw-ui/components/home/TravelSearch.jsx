@@ -67,7 +67,7 @@ export function TravelSearch({
       </label>
       <button
         type="submit"
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-catalog-forest px-6 text-sm font-bold text-white transition-colors hover:bg-catalog-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <Search aria-hidden="true" className="size-4" /> Search
       </button>

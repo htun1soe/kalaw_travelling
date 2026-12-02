@@ -312,7 +312,7 @@ export const RealEstatePage = () => {
                 </div>
 
                 {submitError && (
-                  <p className="text-xs text-catalog-terracotta border border-catalog-terracotta p-2.5">
+                  <p className="text-xs text-destructive border border-destructive p-2.5">
                     {submitError}
                   </p>
                 )}

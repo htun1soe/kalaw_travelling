@@ -237,7 +237,7 @@ function AdminDashboard() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 tabular-nums">
         <div className="border border-catalog-sand p-5 bg-catalog-stone/50">
           <p className="text-xs text-catalog-moss">Pending Verification</p>
-          <p className="font-serif text-4xl text-catalog-terracotta mt-1">{pendingCount}</p>
+          <p className="font-serif text-4xl text-warning mt-1">{pendingCount}</p>
         </div>
         <div className="border border-catalog-sand p-5 bg-catalog-stone/50">
           <p className="text-xs text-catalog-moss">Stays &amp; Destinations</p>
@@ -258,7 +258,7 @@ function AdminDashboard() {
       {error && (
         <div
           role="alert"
-          className="p-3 border border-catalog-terracotta bg-catalog-terracotta/10 text-xs text-catalog-graphite"
+          className="p-3 border border-destructive bg-destructive/5 text-xs text-catalog-graphite"
         >
           {error}
         </div>
@@ -385,7 +385,7 @@ function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => handleBookingDecision(bk.id, "declined")}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-catalog-terracotta text-catalog-terracotta rounded-sm hover:bg-catalog-terracotta/10 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-destructive text-destructive rounded-sm hover:bg-destructive/5 cursor-pointer"
                         >
                           <X className="w-3 h-3" />
                           <span>Decline</span>
@@ -522,7 +522,7 @@ const ManagementTable = ({ rows, onDelete }) => (
             type="button"
             onClick={() => onDelete(row.id)}
             aria-label={`Delete ${row.title}`}
-            className="p-1.5 text-catalog-moss hover:text-catalog-terracotta cursor-pointer"
+            className="p-1.5 text-catalog-moss hover:text-destructive cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
           </button>

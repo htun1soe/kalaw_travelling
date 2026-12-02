@@ -267,7 +267,7 @@ export const BookingRequestPanel = ({
       {error && (
         <div
           role="alert"
-          className="p-3 bg-catalog-terracotta/10 border border-catalog-terracotta text-xs text-catalog-charcoal"
+          className="p-3 bg-destructive/5 border border-destructive text-xs text-catalog-charcoal"
         >
           {error}
         </div>

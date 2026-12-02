@@ -444,7 +444,7 @@ export const PlaceReviewsSection = ({
             </div>
           </div>
 
-          {formError && <p className="text-xs text-catalog-terracotta font-medium">{formError}</p>}
+          {formError && <p className="text-xs text-destructive font-medium">{formError}</p>}
 
           <div className="flex items-center justify-end gap-3 pt-2">
             <button

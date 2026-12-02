@@ -68,30 +68,29 @@ test('visits use rolling inactivity across pages and Myanmar reporting boundarie
         ->assertJsonPath('daily.1.visits', 0)
         ->assertJsonPath('daily.6.visits', 1)
         ->assertJsonPath('paths.0', ['path' => '/home', 'views' => 3, 'visitors' => 1])
-        ->assertJsonPath('paths.1.visitors', 2)
-        ->assertJsonPath('visitors.0.label', substr(hash('sha256', 'a'), 0, 12))
-        ->assertJsonPath('visitors.0.visits', 2)->assertJsonPath('visitors.0.views', 4)
-        ->assertJsonPath('visitors.0.paths', [['path' => '/home', 'views' => 3], ['path' => '/home/walks', 'views' => 1]])
-        ->assertJsonPath('visitors.1.paths', [['path' => '/home/walks', 'views' => 2]])
-        ->assertJsonPath('visitors.1.visits', 1);
+        ->assertJsonPath('paths.1.visitors', 2);
     $this->getJson('/api/admin/overview?days=30')->assertOk()->assertJsonCount(30, 'daily')
         ->assertJsonPath('totals', ['visitors' => 2, 'visits' => 4, 'views' => 7]);
     $this->getJson('/api/admin/overview?days=0')->assertJsonValidationErrors('days');
 });
 
-test('the per-visitor table paginates independent browser totals', function () {
+test('the overview returns aggregate traffic without per-visitor rows or pagination', function () {
     $this->actingAs(SuperAdmin::query()->create(['username' => 'owner', 'password' => 'fixture']), 'superadmin');
-    $this->getJson('/api/admin/overview')->assertOk()->assertJsonCount(0, 'visitors')
+    $this->freezeTime();
+    $this->getJson('/api/admin/overview')->assertOk()
+        ->assertJsonMissingPaths(['visitors', 'visitor_page', 'last_visitor_page'])
+        ->assertJsonCount(0, 'paths')
         ->assertJsonPath('totals', ['visitors' => 0, 'visits' => 0, 'views' => 0]);
     for ($i = 0; $i < 11; $i++) {
         $this->postJson('/api/analytics/home-views', [
             'visitor_id' => (string) Str::uuid(), 'event_id' => (string) Str::uuid(), 'path' => '/home/trails/',
         ])->assertNoContent();
     }
-    $this->getJson('/api/admin/overview?visitor_page=2')->assertOk()->assertJsonCount(1, 'visitors')
-        ->assertJsonPath('visitor_page', 2)->assertJsonPath('last_visitor_page', 2)
-        ->assertJsonPath('paths.0.path', '/home/trails')
+    $report = $this->getJson('/api/admin/overview')->assertOk()
+        ->assertJsonMissingPaths(['visitors', 'visitor_page', 'last_visitor_page'])
+        ->assertJsonPath('paths.0', ['path' => '/home/trails', 'views' => 11, 'visitors' => 11])
         ->assertJsonPath('totals', ['visitors' => 11, 'visits' => 11, 'views' => 11]);
+    $this->getJson('/api/admin/overview?visitor_page=2')->assertOk()->assertExactJson($report->json());
 });
 
 test('calendar filters count visits by local hour, day and month across boundaries', function () {
@@ -114,7 +113,7 @@ test('calendar filters count visits by local hour, day and month across boundari
         ->assertJsonPath('series.0', ['date' => '2024-03-01T00:00', 'visits' => 1, 'views' => 2])
         ->assertJsonPath('series.1.visits', 1)->assertJsonPath('series.2.visits', null)
         ->assertJsonPath('paths.0.path', '/home/b')->assertJsonPath('paths.0.views', 2)
-        ->assertJsonPath('visitors.0.views', 1);
+        ->assertJsonMissingPaths(['visitors', 'visitor_page', 'last_visitor_page']);
 
     $this->getJson('/api/admin/overview?period=monthly&date=2024-02-14')->assertOk()->assertJsonCount(29, 'series')
         ->assertJsonPath('interval', 'day')->assertJsonPath('start', '2024-02-01')->assertJsonPath('end', '2024-02-29')

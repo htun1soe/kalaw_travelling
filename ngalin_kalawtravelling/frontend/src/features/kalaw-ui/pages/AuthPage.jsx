@@ -115,7 +115,7 @@ export const AuthPage = () => {
           {error && (
             <div
               role="alert"
-              className="p-3 border border-catalog-terracotta bg-catalog-terracotta/10 text-xs text-catalog-graphite"
+              className="p-3 border border-destructive bg-destructive/5 text-xs text-catalog-graphite"
             >
               {error}
             </div>

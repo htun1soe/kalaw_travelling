@@ -11,8 +11,6 @@ class OverviewController
 {
     private const TIMEZONE = 'Asia/Yangon';
 
-    private const VISITORS_PER_PAGE = 10;
-
     public function __invoke(Request $request): JsonResponse
     {
         $now = CarbonImmutable::now(self::TIMEZONE);
@@ -20,7 +18,6 @@ class OverviewController
             'period' => ['required_with:date', 'in:daily,monthly,yearly', 'prohibits:days'],
             'date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:1001-01-01', 'before_or_equal:'.$now->toDateString()],
             'days' => ['sometimes', 'integer', 'in:7,30'],
-            'visitor_page' => ['sometimes', 'integer', 'min:1'],
         ]);
         $period = $request->input('period');
         $anchor = CarbonImmutable::parse($request->input('date', $now->toDateString()), self::TIMEZONE);
@@ -30,7 +27,7 @@ class OverviewController
             'yearly' => [$anchor->startOfYear(), $anchor->startOfYear()->addYear(), 'month'],
             default => [$now->startOfDay()->subDays($request->integer('days', 7) - 1), $now->startOfDay()->addDay(), 'day'],
         };
-        $report = DB::transaction(fn () => $this->report($start, $end, $now, $unit, $request->integer('visitor_page', 1)));
+        $report = DB::transaction(fn () => $this->report($start, $end, $now, $unit));
         if ($period === null) {
             // Earlier API clients request a rolling 7- or 30-day report.
             $report['daily'] = $report['series'];
@@ -40,7 +37,7 @@ class OverviewController
     }
 
     /** @return array<string, mixed> */
-    private function report(CarbonImmutable $start, CarbonImmutable $end, CarbonImmutable $now, string $unit, int $page): array
+    private function report(CarbonImmutable $start, CarbonImmutable $end, CarbonImmutable $now, string $unit): array
     {
         $from = $start->utc();
         $through = $end->subSecond()->min($now)->utc();
@@ -74,26 +71,6 @@ class OverviewController
             ];
         }
 
-        $lastPage = max(1, (int) ceil($unique / self::VISITORS_PER_PAGE));
-        $page = min($page, $lastPage);
-        $visitorRows = (clone $events)->select('visitor_key')
-            ->selectRaw("COUNT(*) AS views, $visitCount AS visits, MAX(viewed_at) AS last_seen")
-            ->groupBy('visitor_key')->orderByDesc('last_seen')->orderBy('visitor_key')
-            ->forPage($page, self::VISITORS_PER_PAGE)->get();
-        $rankedPaths = (clone $views)->whereIn('visitor_key', $visitorRows->pluck('visitor_key'))
-            ->select('visitor_key', 'path')->selectRaw('COUNT(*) AS views')
-            ->selectRaw('ROW_NUMBER() OVER (PARTITION BY visitor_key ORDER BY COUNT(*) DESC, path) AS position')
-            ->groupBy('visitor_key', 'path');
-        $pagesByVisitor = DB::query()->fromSub($rankedPaths, 'ranked_paths')
-            ->where('position', '<=', 10)->orderBy('position')->get()->groupBy('visitor_key');
-        $visitors = $visitorRows->map(fn ($row) => [
-            'label' => substr($row->visitor_key, 0, 12),
-            'visits' => (int) $row->visits, 'views' => (int) $row->views,
-            'last_seen' => CarbonImmutable::parse($row->last_seen, 'UTC')->toIso8601String(),
-            'paths' => $pagesByVisitor->get($row->visitor_key)->map(fn ($path) => [
-                'path' => $path->path, 'views' => (int) $path->views,
-            ]),
-        ]);
         $paths = (clone $views)->select('path')->selectRaw('COUNT(*) AS views, COUNT(DISTINCT visitor_key) AS visitors')
             ->groupBy('path')->orderByDesc('views')->orderBy('path')->limit(10)->get();
 
@@ -102,7 +79,6 @@ class OverviewController
             'start' => $start->toDateString(), 'end' => $end->subDay()->toDateString(), 'interval' => $unit,
             'totals' => ['visitors' => $unique, 'visits' => array_sum(array_column($series, 'visits')), 'views' => array_sum(array_column($series, 'views'))],
             'series' => $series, 'paths' => $paths,
-            'visitors' => $visitors, 'visitor_page' => $page, 'last_visitor_page' => $lastPage,
         ];
     }
 }

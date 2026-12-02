@@ -1,6 +1,6 @@
 # Kalaw React UI
 
-This feature is integrated into the Ngalin frontend under src/features/kalaw-ui. It contains the latest navy, cream, and copper design, including the framed hero gallery, navbar, Trending section, travel pages, shared components, styles, and local media.
+This feature is integrated into the Ngalin frontend under src/features/kalaw-ui. It contains the fern, sage, and white theme, including the framed hero gallery, navbar, Trending section, travel pages, shared components, styles, and local media.
 
 ## Dependencies
 
@@ -53,7 +53,7 @@ The homepage is composed from separate files.
 
 | Component | File | Main inputs |
 | --- | --- | --- |
-| Navbar | components/layout/Navbar.jsx | user, lang, onToggleLanguage, labels, links, extraLinks |
+| Navbar | components/layout/Navbar.jsx | user, lang, onToggleLanguage, labels, links |
 | HeroSection | components/home/HeroSection.jsx | title, emphasis, location, backgroundImage, galleryPhotos, actionTo, actionLabel |
 | HeroGallery | components/gallery/HeroGallery.jsx | photos, label, className |
 | TravelSearch | components/home/TravelSearch.jsx | categories, onSearch, destination |
@@ -149,7 +149,7 @@ npm run build:styles
 Adjust the path to match where you copied the folder. Basic colors can also be overridden through a style object on KalawTheme or through themeProps on KalawSite.
 
 ~~~jsx
-<KalawSite themeProps={{ style: { "--navy-900": "#20344c" } }} />
+<KalawSite themeProps={{ style: { "--primary": "#397749" } }} />
 ~~~
 
 ## Assets

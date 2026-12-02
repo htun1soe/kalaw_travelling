@@ -168,9 +168,9 @@ export const CardMediaCarousel = ({
               ))}
             </div>
           )}
-          <span className="text-[11px] font-medium text-catalog-linen/95 tabular-nums inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1 rounded-sm bg-card/95 px-1.5 py-0.5 text-[11px] font-medium text-primary-hover tabular-nums">
             {items.some((m) => m.type === "video") && !compactControls && (
-              <Film className="w-3 h-3 text-catalog-sand" />
+              <Film className="w-3 h-3 text-primary-hover" />
             )}
             <span>
               {safeIndex + 1}/{items.length}

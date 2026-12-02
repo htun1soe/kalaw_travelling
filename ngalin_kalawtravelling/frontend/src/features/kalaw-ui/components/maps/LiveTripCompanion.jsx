@@ -55,7 +55,7 @@ function buildTravelerBeaconIcon(bearingDeg) {
     html: `
       <div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;transform:rotate(${Math.round(bearingDeg)}deg);transition:transform 0.28s linear;">
         <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M22 2L35 20L22 15.5L9 20L22 2Z" fill="var(--color-catalog-brass)" fill-opacity="0.92" stroke="var(--color-catalog-alabaster)" stroke-width="1.5"/>
+          <path d="M22 2L35 20L22 15.5L9 20L22 2Z" fill="var(--gold-soft)" fill-opacity="0.92" stroke="var(--color-catalog-alabaster)" stroke-width="1.5"/>
           <circle cx="22" cy="24" r="9" fill="var(--color-catalog-forest)" stroke="var(--color-catalog-alabaster)" stroke-width="2.8"/>
           <circle cx="22" cy="24" r="3.2" fill="var(--color-catalog-brass-light)"/>
         </svg>
@@ -70,7 +70,7 @@ function buildDestPinIcon() {
     iconAnchor: [17, 44],
     html: `
       <svg width="34" height="44" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--navy-950) 45%, transparent));">
-        <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14C1.5 23.3 14 34.5 14 34.5C14 34.5 26.5 23.3 26.5 14C26.5 7.1 20.9 1.5 14 1.5Z" fill="var(--color-catalog-brass)" stroke="var(--color-catalog-forest)" stroke-width="2"/>
+        <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14C1.5 23.3 14 34.5 14 34.5C14 34.5 26.5 23.3 26.5 14C26.5 7.1 20.9 1.5 14 1.5Z" fill="var(--gold-soft)" stroke="var(--color-catalog-forest)" stroke-width="2"/>
         <circle cx="14" cy="13.5" r="4.5" fill="var(--color-catalog-forest)"/>
       </svg>
     `,
@@ -367,9 +367,9 @@ export const LiveTripCompanion = () => {
     const remainingCoords = coords.slice(clampedIdx);
     const modeColor =
       activeTripNav?.travelMode === "WALKING"
-        ? "var(--color-catalog-terracotta)"
+        ? "var(--chart-5)"
         : activeTripNav?.travelMode === "TWO_WHEELER"
-          ? "var(--color-catalog-brass)"
+          ? "var(--chart-2)"
           : "var(--color-catalog-forest)";
     const modeDash =
       activeTripNav?.travelMode === "WALKING"
@@ -693,7 +693,7 @@ export const LiveTripCompanion = () => {
         </div>
 
         {gpsStatusMsg && (
-          <div className="absolute top-3 left-14 z-[400] bg-catalog-alabaster/95 border border-catalog-terracotta px-3 py-2 text-xs text-catalog-terracotta shadow-md max-w-xs">
+          <div className="absolute top-3 left-14 z-[400] bg-catalog-alabaster/95 border border-destructive px-3 py-2 text-xs text-destructive shadow-md max-w-xs">
             {gpsStatusMsg}
           </div>
         )}

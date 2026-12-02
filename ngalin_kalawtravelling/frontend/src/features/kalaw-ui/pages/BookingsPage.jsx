@@ -55,7 +55,7 @@ export const BookingsPage = () => {
       {user && error && (
         <div
           role="alert"
-          className="mt-6 p-4 border border-catalog-terracotta bg-catalog-terracotta/10 text-sm text-catalog-graphite"
+          className="mt-6 p-4 border border-destructive bg-destructive/5 text-sm text-catalog-graphite"
         >
           {error}
         </div>

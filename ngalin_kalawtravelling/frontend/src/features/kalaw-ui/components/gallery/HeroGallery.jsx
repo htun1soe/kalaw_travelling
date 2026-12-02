@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../utils/cn.js";
 const arrowButton =
-  "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center border border-primary/15 bg-catalog-linen/90 text-primary shadow-sm transition-colors hover:bg-catalog-linen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft";
+  "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center border border-primary/15 bg-card/95 text-primary-hover shadow-sm transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft";
 export function HeroGallery({
   photos = heroPhotos,
   label = "Kalaw photo gallery",
@@ -58,7 +58,7 @@ export function HeroGallery({
       <p id={instructionsId} className="sr-only">
         Use the left and right arrow keys, swipe the photo, or select a thumbnail to browse.
       </p>
-      <div className="overflow-hidden border border-gold-soft/40 bg-catalog-cypress/90 shadow-luxe">
+      <div className="overflow-hidden border border-card/80 bg-card text-foreground shadow-luxe">
         <div id={photoId} className={cn("relative overflow-hidden bg-deep", aspectClassName)}>
           <AnimatePresence initial={false}>
             <motion.img
@@ -138,7 +138,7 @@ export function HeroGallery({
               , photo {index + 1} of {photos.length}
             </span>
           </p>
-          <span aria-hidden="true" className="shrink-0 text-xs text-gold-soft tabular-nums">
+          <span aria-hidden="true" className="shrink-0 text-xs text-muted-foreground tabular-nums">
             {index + 1} / {photos.length}
           </span>
         </div>

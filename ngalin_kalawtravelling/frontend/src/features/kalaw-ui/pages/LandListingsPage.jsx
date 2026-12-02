@@ -136,7 +136,7 @@ export function LandListingsPage() {
                   </div>
                   <div className="p-6">
                     <h2 className="text-3xl text-foreground">{listing.title}</h2>
-                    <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:text-gold">
+                    <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:text-primary-glow">
                       <PinIcon /> {listing.location}
                     </p>
                     <div className="mt-5 flex items-center justify-between border-y border-border py-3 text-sm">

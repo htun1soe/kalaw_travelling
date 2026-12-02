@@ -183,7 +183,7 @@ function SlowHillsPage({ page }) {
                   key={h}
                   className="flex items-center gap-3 rounded-full bg-secondary px-5 py-3 text-sm text-secondary-foreground"
                 >
-                  <span className="text-gold">✦</span> {h}
+                  <span className="text-primary-glow">✦</span> {h}
                 </li>
               ))}
             </ul>
@@ -226,7 +226,7 @@ function SlowHillsPage({ page }) {
                     )}
                   >
                     <div className="rounded-[2rem] bg-card p-8 shadow-luxe sm:p-10">
-                      <span className="font-display text-6xl italic text-gold">{pad(i + 1)}</span>
+                      <span className="font-display text-6xl italic text-primary-glow">{pad(i + 1)}</span>
                       <span className="eyebrow mt-3 block text-primary-glow">{place.label}</span>
                       <h3 className="mt-3 text-4xl text-foreground sm:text-5xl">{place.title}</h3>
                       <p className="mt-4 text-muted-foreground">{place.description}</p>
@@ -388,7 +388,7 @@ function StayPage({ page }) {
                 )}
               >
                 <div className="rounded-[2rem] bg-card p-8 shadow-luxe sm:p-10">
-                  <span className="font-display text-6xl italic text-gold">{pad(i + 1)}</span>
+                  <span className="font-display text-6xl italic text-primary-glow">{pad(i + 1)}</span>
                   <span className="eyebrow mt-3 block text-primary-glow">{hotel.location}</span>
                   <h2 className="mt-3 text-5xl text-foreground">{hotel.name}</h2>
                   <p className="mt-4 text-muted-foreground">{hotel.description}</p>

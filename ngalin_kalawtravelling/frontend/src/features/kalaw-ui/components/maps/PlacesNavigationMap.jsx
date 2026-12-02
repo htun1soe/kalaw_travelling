@@ -219,7 +219,7 @@ export const PlacesNavigationMap = ({
       const isDest = wp.id === destId;
       const isOrigin = wp.id === originId;
       const fill = isDest
-        ? "var(--color-catalog-brass)"
+        ? "var(--gold-soft)"
         : isOrigin
           ? "var(--color-catalog-forest)"
           : "var(--color-catalog-pine)";
@@ -268,14 +268,14 @@ export const PlacesNavigationMap = ({
     const styleForMode =
       travelMode === "WALKING"
         ? {
-            color: "var(--color-catalog-terracotta)",
+            color: "var(--chart-5)",
             weight: 5,
             opacity: 0.95,
             dashArray: "3 9",
           }
         : travelMode === "TWO_WHEELER"
           ? {
-              color: "var(--color-catalog-brass)",
+              color: "var(--chart-2)",
               weight: 5,
               opacity: 0.95,
               dashArray: "10 6",
@@ -605,7 +605,7 @@ export const PlacesNavigationMap = ({
                 )}
               </optgroup>
             </select>
-            {gpsError && <p className="text-[11px] text-catalog-terracotta">{gpsError}</p>}
+            {gpsError && <p className="text-[11px] text-destructive">{gpsError}</p>}
           </div>
 
           {/* Destination Picker */}
@@ -766,9 +766,9 @@ export const PlacesNavigationMap = ({
                       : "solid",
                 borderTopColor:
                   travelMode === "WALKING"
-                    ? "var(--color-catalog-terracotta)"
+                    ? "var(--chart-5)"
                     : travelMode === "TWO_WHEELER"
-                      ? "var(--color-catalog-brass)"
+                      ? "var(--chart-2)"
                       : "var(--color-catalog-forest)",
               }}
             />
