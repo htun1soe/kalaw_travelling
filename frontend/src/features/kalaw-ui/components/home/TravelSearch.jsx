@@ -1,5 +1,6 @@
 import { useNavigate } from "../../navigation/NavigationProvider.jsx";
 import { MapPin, Search } from "lucide-react";
+import { siteUrl } from "../../../../sitePaths.js";
 import { searchCategories } from "../../data/home.js";
 export function TravelSearch({
   categories = searchCategories,
@@ -30,7 +31,7 @@ export function TravelSearch({
   }
   return (
     <form
-      action="/explore"
+      action={siteUrl(destination)}
       role="search"
       aria-label="Search Kalaw"
       onSubmit={submitSearch}

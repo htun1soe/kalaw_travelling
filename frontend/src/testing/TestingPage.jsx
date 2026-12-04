@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { siteUrl } from '../sitePaths.js'
 
-const apiEndpoint = '/api/testing'
-const databaseEndpoint = '/api/testing/database'
+const apiEndpoint = siteUrl('/api/testing')
+const databaseEndpoint = siteUrl('/api/testing/database')
 const timeoutMs = 5000
 const statusLabels = {
   pending: 'Checking the API…',
@@ -119,7 +120,7 @@ export default function TestingPage() {
 
   return (
     <main className="testing-shell">
-      <a className="testing-home" href="/">← Back to Kalaw Traveling</a>
+      <a className="testing-home" href={siteUrl('/')}>← Back to Kalaw Traveling</a>
       <header className="testing-intro">
         <h1>API testing</h1>
         <p>Check whether Laravel responds and can reach its configured database.</p>

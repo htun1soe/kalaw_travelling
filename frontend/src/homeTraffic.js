@@ -1,3 +1,5 @@
+import { appPathname, siteUrl } from './sitePaths.js'
+
 const visitorStorageKey = 'kalaw.home.visitor'
 
 function visitorId() {
@@ -22,7 +24,7 @@ async function sendView(path) {
       method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     }
-    const endpoint = '/api/analytics/home-views'
+    const endpoint = siteUrl('/api/analytics/home-views')
     const response = await fetch(endpoint, options).catch(() => null)
     if (!response || response.status >= 500) await fetch(endpoint, options)
   } catch {
@@ -36,7 +38,7 @@ export function startHomeTraffic() {
 
   function record() {
     if (document.visibilityState !== 'visible') return
-    const path = location.pathname.replace(/\/+$/, '') || '/home'
+    const path = appPathname(location.pathname).replace(/\/+$/, '') || '/home'
     if (path === previousPath) return
     previousPath = path
     if (path === '/home' || path.startsWith('/home/')) void sendView(path)

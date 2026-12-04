@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { cn } from "../utils/cn.js";
+import { appPathname, siteUrl } from "../../../sitePaths.js";
 const NavigationContext = createContext(null);
 function subscribeToLocation(listener) {
   window.addEventListener("popstate", listener);
@@ -28,7 +29,7 @@ export function NavigationProvider({ children, location, navigate }) {
     const url = new URL(location ?? browserUrl, "https://kalaw.local");
     return {
       location: {
-        pathname: url.pathname,
+        pathname: appPathname(url.pathname),
         hash: url.hash.slice(1),
         search: Object.fromEntries(url.searchParams),
       },
@@ -72,8 +73,8 @@ export function useNavigate() {
         return navigate(href, {
           replace: Boolean(options.replace),
         });
-      if (options.replace) window.location.replace(href);
-      else window.location.assign(href);
+      if (options.replace) window.location.replace(siteUrl(href));
+      else window.location.assign(siteUrl(href));
     },
     [navigate],
   );
@@ -116,7 +117,7 @@ export const Link = forwardRef(function KalawLink(
       {...props}
       {...stateProps}
       ref={ref}
-      href={href}
+      href={siteUrl(href)}
       aria-current={active ? "page" : undefined}
       className={cn(className, stateProps.className)}
       onClick={(event) => {

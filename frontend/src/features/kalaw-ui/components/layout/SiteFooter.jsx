@@ -1,3 +1,4 @@
+import { siteUrl } from "../../../../sitePaths.js";
 import { Link } from "../../navigation/NavigationProvider.jsx";
 import { ArrowIcon } from "../common/icons.jsx";
 import { Brand } from "./Brand.jsx";
@@ -92,7 +93,7 @@ export function SiteFooter() {
           <p className="font-display text-xl italic text-primary-hover">
             Discover. Explore. Experience.
           </p>
-          <a href="/testing/" className="text-xs text-muted-foreground hover:text-primary-hover">API testing</a>
+          <a href={siteUrl("/testing/")} className="text-xs text-muted-foreground hover:text-primary-hover">API testing</a>
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Kalaw Travel · Made for slow days in the highlands.
           </p>

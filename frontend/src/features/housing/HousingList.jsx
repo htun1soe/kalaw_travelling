@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../kalaw-ui/navigation/NavigationProvider.jsx'
 import { fetchHousing } from './api.js'
+import { siteUrl } from '../../sitePaths.js'
 
 export default function HousingList() {
   const [items, setItems] = useState([])
@@ -50,7 +51,7 @@ export default function HousingList() {
             {shown.map((item) => (
               <li key={item.id}>
                 <Link to={`/housing/${item.id}`} className="card">
-                  {item.images[0] ? <img src={item.images[0].url} alt={item.title} loading="lazy" /> : <div className="card__empty">No photo</div>}
+                  {item.images[0] ? <img src={siteUrl(item.images[0].url)} alt={item.title} loading="lazy" /> : <div className="card__empty">No photo</div>}
                   <div className="card__body">
                     {item.purpose && <span className="badge">{item.purpose}</span>}
                     <h2>{item.title}</h2>
@@ -68,7 +69,7 @@ export default function HousingList() {
             {photos.map((photo) => (
               <li key={photo.id}>
                 <Link to={`/housing/${photo.listing.id}`}>
-                  <img src={photo.url} alt={photo.listing.title} loading="lazy" />
+                  <img src={siteUrl(photo.url)} alt={photo.listing.title} loading="lazy" />
                   <span>{photo.listing.title}</span>
                 </Link>
               </li>

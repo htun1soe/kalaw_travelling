@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../kalaw-ui/navigation/NavigationProvider.jsx'
 import { fetchHousing } from './api.js'
+import { siteUrl } from '../../sitePaths.js'
 
 export default function HousingDetail({ id }) {
   const [item, setItem] = useState(null)
@@ -26,13 +27,13 @@ export default function HousingDetail({ id }) {
         <section aria-label="Photos">
           {item.images.length ? (
             <>
-              <img className="detail__main" src={item.images[active].url} alt={item.title} />
+              <img className="detail__main" src={siteUrl(item.images[active].url)} alt={item.title} />
               {item.images.length > 1 && (
                 <ul className="detail__thumbs">
                   {item.images.map((image, index) => (
                     <li key={image.id}>
                       <button className={index === active ? 'is-active' : ''} onClick={() => setActive(index)} aria-label={`Show photo ${index + 1}`}>
-                        <img src={image.url} alt="" />
+                        <img src={siteUrl(image.url)} alt="" />
                       </button>
                     </li>
                   ))}
