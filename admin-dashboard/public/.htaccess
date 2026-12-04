@@ -1,0 +1,19 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+RewriteEngine On
+
+# Keep existing visitor links working on the public site.
+RewriteRule ^(housing(?:/[0-9]+)?)/?$ https://kalawtravelling.com/$1 [R=302,L]
+
+# Laravel handles API requests and its health check, including missing API routes.
+RewriteRule ^(?:api(?:/|$)|up/?$) index.php [END]
+
+# Leave static files, uploads and real directories to Apache.
+RewriteRule ^(?:assets|storage)(?:/|$) - [END]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+RewriteRule \.[^/]+$ - [END]
+
+# Direct links to React pages, including deep links, start the app for this host.
+RewriteRule ^ index.html [END]

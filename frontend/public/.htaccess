@@ -1,3 +1,24 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^home(?:/.*)?$ index.html [L]
+
+RewriteRule ^admin/?$ https://superadmin.kalawtravelling.com/login [R=302,L,QSD]
+
+# Expose the PHP front controller through the intended API routes only.
+RewriteRule ^index\.php(?:/|$) - [R=404,L,NC]
+# Admin credentials and private APIs belong to the super-admin origin.
+RewriteRule ^api/(?:admin|auth)(?:/|$) - [R=404,L]
+
+# Laravel handles API requests and its health check, including missing API routes.
+RewriteRule ^(?:api(?:/|$)|up/?$) index.php [END]
+
+# Leave static files, uploads and real directories (including /testing/) to Apache.
+RewriteRule ^(?:assets|storage)(?:/|$) - [END]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+RewriteRule ^home(?:/.*)?$ index.html [END]
+RewriteRule \.[^/]+$ - [END]
+
+# Direct links to React pages, including deep links, start the app for this host.
+RewriteRule ^ index.html [END]

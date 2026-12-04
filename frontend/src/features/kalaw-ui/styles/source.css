@@ -1,0 +1,636 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * This file builds the scoped styles.css shipped with the React components.
+ */
+@import "tailwindcss" source(none);
+@source "../";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Shared colors for mountain photography, pale sage surfaces, and fern controls. */
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", "Noto Sans Myanmar", Georgia, serif;
+  --font-catalog: "DM Sans", "Noto Sans Myanmar", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Karla", "Noto Sans Myanmar", ui-sans-serif, system-ui, sans-serif;
+
+  --color-catalog-forest: var(--navy-900);
+  --color-catalog-pine: var(--navy-800);
+  --color-catalog-olive: var(--muted-foreground);
+  --color-catalog-moss: var(--navy-600);
+  --color-catalog-cream: var(--cream-100);
+  --color-catalog-linen: var(--cream-100);
+  --color-catalog-alabaster: var(--background);
+  --color-catalog-sand: var(--border);
+  --color-catalog-brass: var(--copper-600);
+  --color-catalog-brass-light: var(--copper-400);
+  --color-catalog-terracotta: var(--primary-glow);
+  --color-catalog-clay: var(--primary-hover);
+  --color-catalog-charcoal: var(--foreground);
+  --color-catalog-graphite: var(--foreground);
+  --color-catalog-parchment: var(--secondary);
+  --color-catalog-stone: var(--muted);
+  --color-catalog-ink: var(--navy-950);
+  --color-catalog-pitch: var(--navy-950);
+  --color-catalog-ash: var(--navy-950);
+  --color-catalog-cypress: var(--navy-950);
+  --color-catalog-shadow: var(--navy-950);
+  --color-catalog-bark: var(--deep);
+  --color-catalog-spruce: var(--primary-hover);
+  --color-catalog-fir: var(--deep);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted: var(--deep-muted);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-luxe: var(--shadow-luxe-value);
+  --shadow-gold: var(--shadow-gold-value);
+  --shadow-soft: var(--shadow-soft-value);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Keep the original theme override names for embedded Kalaw pages. */
+  --navy-950: #213e2e;
+  --navy-900: #316442;
+  --navy-800: #397749;
+  --navy-700: #486c38;
+  --navy-600: #4f6752;
+  --copper-600: #516b37;
+  --copper-400: #c6e49c;
+  --copper-300: #e3f3c9;
+  --cream-100: #eff6e9;
+
+  --background: #f8fbf5;
+  --foreground: #233d2d;
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--navy-800);
+  --primary-hover: var(--navy-900);
+  --primary-foreground: var(--card);
+  --primary-glow: var(--navy-700);
+  --secondary: #e5f0e2;
+  --secondary-foreground: var(--foreground);
+  --muted: #eaf2e5;
+  --muted-foreground: #506453;
+  --accent: var(--copper-400);
+  --accent-foreground: var(--navy-950);
+  --gold: var(--copper-400);
+  --gold-soft: var(--copper-300);
+  --deep: #305b40;
+  --deep-foreground: #fbfff8;
+  --deep-muted: #dfedda;
+  --warning: #865323;
+  --destructive: #a13e3b;
+  --destructive-foreground: #fff;
+  --border: #c7d8c1;
+  --input: #70866d;
+  --ring: var(--primary-hover);
+
+  --chart-1: var(--navy-800);
+  --chart-2: #33727a;
+  --chart-3: var(--copper-400);
+  --chart-4: var(--copper-300);
+  --chart-5: var(--warning);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --gradient-navy: linear-gradient(
+    135deg,
+    var(--deep) 0%,
+    var(--navy-900) 55%,
+    var(--navy-800) 100%
+  );
+  --gradient-gold: linear-gradient(135deg, var(--copper-300) 0%, var(--copper-400) 100%);
+  /* Keep contrast at the text edges and let the landscape show through the center. */
+  --mist-strong: color-mix(in srgb, var(--background) 93%, transparent);
+  --mist-soft: color-mix(in srgb, var(--cream-100) 78%, transparent);
+  --shade-soft: color-mix(in srgb, var(--navy-950) 24%, transparent);
+  --shade-medium: color-mix(in srgb, var(--navy-950) 56%, transparent);
+  --shade-strong: color-mix(in srgb, var(--navy-950) 78%, transparent);
+  --shade-dense: color-mix(in srgb, var(--navy-950) 90%, transparent);
+  --gradient-hero-shade: linear-gradient(
+    180deg,
+    var(--shade-strong) 0%,
+    var(--shade-soft) 32%,
+    var(--shade-medium) 62%,
+    var(--shade-dense) 100%
+  );
+  --gradient-side-shade: linear-gradient(90deg, var(--shade-strong) 0%, var(--shade-soft) 55%, transparent 100%);
+  --gradient-card-shade: linear-gradient(180deg, transparent 28%, var(--shade-dense) 100%);
+  --gradient-tile-shade: linear-gradient(180deg, var(--shade-medium) 0%, transparent 42%, var(--shade-dense) 100%);
+  --gradient-section-shade: linear-gradient(180deg, var(--shade-strong) 0%, var(--shade-medium) 50%, var(--shade-strong) 100%);
+  --shadow-luxe-value: 0 22px 54px -28px color-mix(in srgb, var(--navy-950) 30%, transparent);
+  --shadow-gold-value: 0 12px 30px -16px color-mix(in srgb, var(--primary) 38%, transparent);
+  --shadow-soft-value: 0 14px 36px -20px color-mix(in srgb, var(--navy-950) 28%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  .kalaw-ui {
+    scroll-margin-top: 6rem;
+  }
+
+  .kalaw-ui {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  :where(input, select, textarea) {
+    --border: var(--input);
+    accent-color: var(--primary);
+  }
+
+  ::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--copper-300);
+    color: var(--navy-950);
+  }
+}
+
+/* ---------- Utilities ---------- */
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+@utility gold-rule {
+  display: inline-block;
+  width: 3rem;
+  height: 1px;
+  background: var(--gradient-gold);
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-navy {
+  background-image: var(--gradient-navy);
+}
+
+@utility bg-gradient-gold {
+  background-image: var(--gradient-gold);
+}
+
+@utility bg-hero-shade {
+  background-image: var(--gradient-hero-shade);
+}
+
+@utility bg-side-shade {
+  background-image: var(--gradient-side-shade);
+}
+
+@utility bg-card-shade {
+  background-image: var(--gradient-card-shade);
+}
+
+@utility bg-tile-shade {
+  background-image: var(--gradient-tile-shade);
+}
+
+@utility bg-section-shade {
+  background-image: var(--gradient-section-shade);
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--navy-950) 42%, transparent);
+  border: 1px solid color-mix(in oklab, var(--cream-100) 24%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Frosted panel for text that sits on top of photos, so it stays readable on bright pictures. */
+@utility glass-solid {
+  background: color-mix(in oklab, var(--navy-950) 80%, transparent);
+  border: 1px solid color-mix(in oklab, var(--cream-100) 20%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* Soft dark halo behind headings placed directly on photos. */
+@utility photo-text {
+  text-shadow:
+    0 2px 22px color-mix(in oklab, var(--navy-950) 70%, transparent),
+    0 1px 3px color-mix(in oklab, var(--navy-950) 60%, transparent);
+  /* Give the transparent gradient lettering its own shadow. */
+  & .text-gradient-gold {
+    text-shadow: none;
+    filter: drop-shadow(0 2px 14px color-mix(in oklab, var(--navy-950) 75%, transparent));
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility animate-kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-float-slow,
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+/* Travel catalog typography and Myanmar script support */
+.catalog-content {
+  font-family: var(--font-catalog);
+}
+
+/* Subtle boutique luxury architectural hairline helpers */
+@utility luxury-frame {
+  border: 1px solid color-mix(in srgb, var(--color-catalog-brass) 35%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-catalog-alabaster) 45%, transparent);
+}
+
+@utility luxury-divider {
+  border-color: color-mix(in srgb, var(--color-catalog-brass) 28%, transparent);
+}
+
+/* Prevent Burmese (Myanmar script) ascenders/descenders and diacritics from clipping */
+.kalaw-ui[lang="my"] .catalog-content {
+  font-size: 14.5px;
+}
+
+.kalaw-ui[lang="my"] .catalog-content {
+  line-height: 1.82;
+  letter-spacing: 0;
+}
+
+.kalaw-ui[lang="my"] .catalog-content h1,
+.kalaw-ui[lang="my"] .catalog-content h2,
+.kalaw-ui[lang="my"] .catalog-content h3,
+.kalaw-ui[lang="my"] .catalog-content h4,
+.kalaw-ui[lang="my"] .catalog-content .font-serif,
+.kalaw-ui[lang="my"] .catalog-content .font-editorial {
+  font-family: "Noto Sans Myanmar", "Padauk", "Cormorant Garamond", sans-serif !important;
+  letter-spacing: 0 !important;
+  font-weight: 600;
+  padding-block: 0.08em;
+  overflow: visible;
+}
+
+.kalaw-ui[lang="my"] .catalog-content h1 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem) !important;
+  line-height: 1.56 !important;
+}
+
+.kalaw-ui[lang="my"] .catalog-content h2 {
+  font-size: clamp(1.25rem, 2vw, 1.85rem) !important;
+  line-height: 1.58 !important;
+}
+
+.kalaw-ui[lang="my"] .catalog-content h3 {
+  font-size: 1.125rem !important;
+  line-height: 1.62 !important;
+}
+
+.kalaw-ui[lang="my"] .catalog-content p,
+.kalaw-ui[lang="my"] .catalog-content a,
+.kalaw-ui[lang="my"] .catalog-content button,
+.kalaw-ui[lang="my"] .catalog-content span,
+.kalaw-ui[lang="my"] .catalog-content label,
+.kalaw-ui[lang="my"] .catalog-content dt,
+.kalaw-ui[lang="my"] .catalog-content dd {
+  letter-spacing: 0 !important;
+}
+
+.kalaw-ui[lang="my"] .catalog-content .truncate {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+}
+
+.kalaw-ui[lang="my"] .catalog-content .tracking-widest,
+.kalaw-ui[lang="my"] .catalog-content .tracking-wider,
+.kalaw-ui[lang="my"] .catalog-content [class*="tracking-"] {
+  letter-spacing: 0.01em !important;
+}
+
+@utility headline-balance {
+  text-wrap: balance;
+}
+
+@utility bg-home-hero-shade {
+  background-image: linear-gradient(90deg, var(--mist-strong) 0%, var(--mist-soft) 38%, transparent 73%);
+}
+
+@utility bg-explore-caption {
+  background-image: linear-gradient(to bottom, transparent, var(--shade-strong) 3.25rem, var(--shade-dense));
+}
+
+@utility bg-home-stay-shade {
+  background: linear-gradient(180deg, transparent 20%, var(--shade-strong) 75%, var(--shade-dense));
+}
+
+@media (width < 48rem) {
+  .bg-home-hero-shade {
+    background-image: linear-gradient(180deg, var(--mist-strong) 0%, var(--mist-soft) 42%, transparent 73%);
+  }
+}
+
+@utility bg-navbar-shade {
+  background-image: linear-gradient(180deg, var(--mist-strong), var(--mist-soft));
+}
+
+/* Mobile menu: a white drawer that slides from the right. */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 380ms;
+}
+
+.mobile-menu[data-state="open"] {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.mobile-menu__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--navy-950) 40%, transparent);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.mobile-menu[data-state="open"] .mobile-menu__backdrop {
+  opacity: 1;
+}
+
+.mobile-menu__panel {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: flex;
+  width: min(22rem, 85vw);
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: -12px 0 40px color-mix(in srgb, var(--navy-950) 15%, transparent);
+  transform: translate3d(100%, 0, 0);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-menu[data-state="open"] .mobile-menu__panel {
+  transform: translate3d(0, 0, 0);
+}
+
+.mobile-menu__toolbar {
+  display: flex;
+  min-height: calc(4rem + env(safe-area-inset-top, 0px));
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding-left: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu__close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.mobile-menu__close:hover {
+  background: var(--secondary);
+}
+
+.mobile-menu__links {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem;
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.mobile-menu__sign-in {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  transition: background-color 150ms ease;
+}
+
+.mobile-menu__sign-in:hover {
+  background: var(--primary-hover);
+}
+
+.mobile-menu__close:focus-visible,
+.mobile-menu__sign-in:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu__backdrop,
+  .mobile-menu__panel,
+  .mobile-menu__sign-in,
+  .mobile-menu__close {
+    transition: none !important;
+  }
+}
+
+/* Trending destinations carousel imported from kalawTravelling. */
+/* Horizontal scroll-snap track, hidden scrollbar, and accessible focus rings */
+
+.trending-gallery .trending-track {
+  position: relative;
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* Extra padding keeps slide shadow-xl from clipping inside the scroll track */
+  padding: 1rem 1rem 1.75rem;
+  margin: -1rem -1rem -1.75rem;
+  border-radius: 0.75rem;
+}
+
+.trending-gallery .trending-track::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-gallery .trending-track.trending-track-reduced {
+  scroll-behavior: auto;
+}
+
+.trending-gallery .trending-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.trending-gallery .trending-track:focus-visible,
+.trending-gallery .trending-nav-btn:focus-visible,
+.trending-gallery .trending-indicator-btn:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trending-gallery .trending-track {
+    scroll-behavior: auto;
+  }
+}

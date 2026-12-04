@@ -1,9 +1,8 @@
 import { apiRequest } from './api.js'
 
-// Public reads (client site) and super-admin writes (dashboard), all backed by kalaw_db.
+// The editor loads the public listings and saves changes through the protected admin API.
 export const housingApi = {
   list: () => apiRequest('/api/housing'),
-  get: (id) => apiRequest(`/api/housing/${id}`),
   // `form` is a FormData so images can be uploaded together with the fields.
   create: (form) => apiRequest('/api/admin/housing', { method: 'POST', body: form }),
   update: (id, form) => {

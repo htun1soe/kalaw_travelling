@@ -1,22 +1,20 @@
-# React + Vite
+# Kalaw Travelling client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This React app serves the visitor homepage and travel pages at the root of `kalawtravelling.com`. The Explore cards, Trending Gallery, catalogs and assets live in `src/features/kalaw-ui/`. The separate Ngalin copy is available for individual testing on port 5176.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run these commands in `frontend/`.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the public homepage on port 5173. For housing, homepage traffic and the diagnostics page, start Laravel at `127.0.0.1:8000`. Vite forwards public API and uploaded image requests there. Set `API_PROXY_TARGET` to use a different local backend. [Homepage](http://127.0.0.1:5173/) · [Housing](http://127.0.0.1:5173/housing) · [Diagnostics](http://127.0.0.1:5173/testing/)
 
-## Expanding the ESLint configuration
+The travel catalog currently uses the bundled data. Customer sign-in, registration and booking submissions depend on the API callbacks documented in the component reference. [Component and API reference](src/features/kalaw-ui/read.md)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Build
 
-## API testing
-
-With the backend dependencies installed, run `php artisan serve --host=127.0.0.1 --port=8000` from `backend/`. From `frontend/`, run `npm ci` and `npm run dev`, then open `/testing/` on the Vite URL. The page calls `GET /api/testing` through Vite’s local proxy, then calls `GET /api/testing/database` to run a read-only query against Laravel's configured database.
-
-For production, `npm run build` generates both `dist/index.html` and `dist/testing/index.html`. Serve `dist/` at the site root and route `/api/*` requests to Laravel on the same domain.
+After editing Tailwind classes or the theme source, regenerate the scoped stylesheet with `npm run build:styles`. Run `npm run build` to create `dist/index.html`, `dist/testing/index.html` and the client assets. Publish this build to the client document root. [Domain and Laravel setup](../README.md#publish-the-two-sites)

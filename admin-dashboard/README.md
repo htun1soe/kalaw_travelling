@@ -32,7 +32,7 @@ npm run build
 npm run preview
 ```
 
-Deploy `dist/` at the root of the dashboard's own HTTPS origin. Serve `index.html` for `/login` and `/dashboard/*` so direct links work. Forward `/api/*` on that origin to Laravel. Set `SESSION_SECURE_COOKIE=true` in Laravel's production environment.
+Deploy the contents of `admin-dashboard/dist/` to the document root for `superadmin.kalawtravelling.com`. The included Apache rules serve `/login`, `/logins` and `/dashboard/*`, and forward `/api/*` to the Laravel entry point on the same origin. The visitor housing pages live on `kalawtravelling.com/housing`. The admin editor remains at `/dashboard/housing`. [Production setup](../README.md#publish-the-two-sites)
 
 ## Session API
 

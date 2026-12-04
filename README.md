@@ -2,17 +2,27 @@
 
 [Database flow and local setup](docs/DATABASE.md) · [Table purposes and relationships](docs/DATABASE_TABLES.md) · [Schema diagram and column reference](docs/DATABASE_SCHEMA.md) · [Admin login security](docs/SECURITY.md) · [Session management](docs/SESSIONS.md)
 
-## Progress on November 20, 2026
+## Sites
+
+| Site | Source | Production URL |
+| --- | --- | --- |
+| Client | `frontend/` | https://kalawtravelling.com/ |
+| Super-admin | `admin-dashboard/` | https://superadmin.kalawtravelling.com/login |
+| Ngalin individual testing | `ngalin_kalawtravelling/frontend/` | Local development only |
+
+The main client contains an independent copy of the Ngalin travel UI. Try changes in the Ngalin app and copy the changes you want to publish into `frontend/`. Each app has its own package lock, assets and build output.
+
+## Project overview
 
 ### Public frontend and diagnostics
 
 - The public React app lives in `frontend/` and builds for the root of `kalawtravelling.com`. [Public frontend](frontend/)
 - The homepage footer links to `/testing/`. This page checks the Laravel API and the database connection separately. `GET /api/testing` checks the API response, and `GET /api/testing/database` runs a read-only `SELECT 1`. [Testing page](frontend/testing/index.html)
-- Vite forwards local `/api/*` requests to Laravel on port `8000`. The production plan uses same-origin API forwarding for both frontends.
+- Vite forwards local `/api/*` requests to Laravel on port `8000`. Public housing listings at `/housing` use the read-only Laravel API. The client and dashboard use same-origin API requests.
 
 ### Super-admin dashboard
 
-- The dashboard lives in `admin-dashboard/` with its own React build and development server. The intended production address is `admin.kalawtravelling.com`. [Super-admin dashboard](admin-dashboard/)
+- The dashboard lives in `admin-dashboard/` with its own React build and development server. The production hostname is `superadmin.kalawtravelling.com`. [Super-admin dashboard](admin-dashboard/)
 - Laravel uses a dedicated session guard and CSRF protection for super-admin sign-in. It reads accounts from `kalaw_admins.super_admin`. With `APP_ENV=local`, submitting the sign-in form creates or updates the development account from `SUPER_ADMIN_USERNAME` and `SUPER_ADMIN_PASSWORD`. MariaDB stores the password hash. [Super-admin setup](admin-dashboard/README.md)
 - Home Gallery, Home Stories, Trending, and Housing each define their add and edit fields in their own React component. They share the collection and editor components. [Home Gallery](admin-dashboard/src/pages/HomeGallery.jsx), [Home Stories](admin-dashboard/src/pages/HomeStories.jsx), [Trending](admin-dashboard/src/pages/Trending.jsx), [Housing](admin-dashboard/src/pages/Housing.jsx)
 - Housing supports adding, editing, and removing sample listings, filtering by sale or rent, availability, and publication status, and entering property details, a map link, and photo selections. The desktop table becomes listing cards on narrow screens. Preview changes stay in the current tab and reset on reload or sign-out.
@@ -39,6 +49,8 @@ Run each command in a separate terminal from the repository root.
 php backend/artisan serve --host=127.0.0.1 --port=8000
 (cd frontend && npm ci && npm run dev)
 (cd admin-dashboard && npm ci && npm run dev)
+# For individual testing
+(cd ngalin_kalawtravelling/frontend && npm ci && npm run dev)
 ```
 
 | Service | Local address |
@@ -46,10 +58,26 @@ php backend/artisan serve --host=127.0.0.1 --port=8000
 | Public site | [http://127.0.0.1:5173/](http://127.0.0.1:5173/) |
 | API and database checks | [http://127.0.0.1:5173/testing/](http://127.0.0.1:5173/testing/) |
 | Super-admin sign-in | [http://127.0.0.1:3001/login](http://127.0.0.1:3001/login) |
+| Ngalin testing | [http://127.0.0.1:5176/](http://127.0.0.1:5176/) |
 | Laravel API | `http://127.0.0.1:8000/api/` |
 | MariaDB | `127.0.0.1:3307` |
 
-## Verification
+## Publish the two sites
+
+1. Check the PHP version available for your domains. The locked Laravel production dependencies require **PHP 8.4.1 or newer**. Z.com Myanmar's shared-hosting FAQ lists PHP 8.2 as its maximum. Confirm your account supports the required version before deploying Laravel there. [Dependency lock](backend/composer.lock) · [Z.com hosting details](https://hosting.z.com/mm/en/share-hosting/)
+2. In the hosting panel, give `kalawtravelling.com` and `superadmin.kalawtravelling.com` separate document roots. For example, use `/home/ACCOUNT/public_html` and `/home/ACCOUNT/superadmin_html`. Point both DNS names to the hosting destination and enable HTTPS for both.
+3. Run `npm ci && npm run build` in `frontend/` and in `admin-dashboard/`. Upload the **contents** of `frontend/dist/` to the client root and the contents of `admin-dashboard/dist/` to the super-admin root. Include each build's hidden `.htaccess` and retain the account's PHP handler directives if cPanel added them. Each site's entry page is `/index.html`.
+4. On a compatible PHP host, install `backend/` in a private directory outside both document roots, for example `/home/ACCOUNT/apps/kalaw/backend`. Use `composer install --no-dev --optimize-autoloader`, configure the production database connections, app key and admin account, and apply the migrations. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://kalawtravelling.com`, `SESSION_SECURE_COOKIE=true` and `SESSION_DOMAIN=null`. The last setting keeps the admin session cookie on the admin host. [Database setup](docs/DATABASE.md) · [Admin accounts](admin-dashboard/README.md)
+5. On Apache with PHP, place the following `index.php` in **each** document root. Replace the example with the absolute path to your private installation. The rewrite files send each site’s API routes and `/up` to that entry point and serve the matching React app for page links. Map `storage/` in each document root to `backend/storage/app/public/` with a host-supported symbolic link or directory alias for uploaded housing photos.
+
+   ```php
+   <?php
+   require '/home/ACCOUNT/apps/kalaw/backend/public/index.php';
+   ```
+
+6. Open `https://kalawtravelling.com/`, refresh a client page such as `/dining`, and check `/testing/`. On `https://superadmin.kalawtravelling.com/`, visiting `/dashboard` in a signed-out browser should open `/login`. The super-admin session endpoints live under `/api/auth/` on the admin origin.
+
+## Earlier verification (November 20, 2026)
 
 - Verified fresh Docker initialization for both schemas and ran nine targeted Laravel tests covering diagnostics and super-admin access.
 - Verified live super-admin sign-in, session restoration, and sign-out in the browser.

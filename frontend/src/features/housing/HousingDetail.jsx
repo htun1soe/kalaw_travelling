@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { housingApi } from '../services/housing.js'
+import { Link } from '../kalaw-ui/navigation/NavigationProvider.jsx'
+import { fetchHousing } from './api.js'
 
-export default function HousingDetail() {
-  const { id } = useParams()
+export default function HousingDetail({ id }) {
   const [item, setItem] = useState(null)
   const [status, setStatus] = useState('loading')
   const [active, setActive] = useState(0)
 
   useEffect(() => {
-    setStatus('loading')
-    housingApi.get(id).then((data) => { setItem(data); setActive(0); setStatus('ready') }, (e) => setStatus(e.status === 404 ? 'missing' : 'error'))
+    const request = new AbortController()
+    fetchHousing({ id, signal: request.signal }).then(
+      (data) => { setItem(data); setStatus('ready') },
+      (error) => { if (!request.signal.aborted) setStatus(error.status === 404 ? 'missing' : 'error') },
+    )
+    return () => request.abort()
   }, [id])
 
   if (status === 'loading') return <p className="client__note">Loading…</p>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { housingApi } from '../services/housing.js'
+import { Link } from '../kalaw-ui/navigation/NavigationProvider.jsx'
+import { fetchHousing } from './api.js'
 
 export default function HousingList() {
   const [items, setItems] = useState([])
@@ -10,7 +10,12 @@ export default function HousingList() {
   const [purpose, setPurpose] = useState('')
 
   useEffect(() => {
-    housingApi.list().then((data) => { setItems(data); setStatus('ready') }, () => setStatus('error'))
+    const request = new AbortController()
+    fetchHousing({ signal: request.signal }).then(
+      (data) => { setItems(data); setStatus('ready') },
+      () => { if (!request.signal.aborted) setStatus('error') },
+    )
+    return () => request.abort()
   }, [])
 
   if (status === 'loading') return <p className="client__note">Loading homes…</p>

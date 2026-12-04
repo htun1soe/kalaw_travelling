@@ -10,17 +10,23 @@ import OverviewPage from './pages/OverviewPage.jsx'
 import Trending from './pages/Trending.jsx'
 import DashboardLayout from './components/DashboardLayout.jsx'
 import Brand from './components/Brand.jsx'
-import ClientApp from './client/ClientApp.jsx'
+
+const clientOrigin = import.meta.env.DEV ? 'http://127.0.0.1:5173' : 'https://kalawtravelling.com'
 
 export default function App() {
-  const isClientRoute = /^\/housing(?:\/|$)/.test(useLocation().pathname)
   const [session, setSession] = useState({ status: isPreviewMode ? 'anonymous' : 'loading', user: null })
   const [attempt, setAttempt] = useState(0)
   const [notice, setNotice] = useState('')
   const location = useLocation()
+  const movedHousingPage = /^\/housing(?:\/|$)/.test(location.pathname)
 
   useEffect(() => {
-    if (isPreviewMode || isClientRoute) return
+    if (movedHousingPage) {
+      const { pathname, search, hash } = window.location
+      window.location.replace(clientOrigin + pathname + search + hash)
+      return
+    }
+    if (isPreviewMode) return
     let active = true
     auth.currentUser().then(
       (user) => { if (active) setSession({ status: 'ready', user }) },
@@ -32,7 +38,7 @@ export default function App() {
       },
     )
     return () => { active = false }
-  }, [attempt, isClientRoute])
+  }, [attempt, movedHousingPage])
 
   useEffect(() => {
     const expire = () => {
@@ -55,7 +61,7 @@ export default function App() {
     setSession({ status: 'anonymous', user: null })
   }
 
-  if (isClientRoute) return <ClientApp />
+  if (movedHousingPage) return <a href={clientOrigin + location.pathname + location.search + location.hash}>Open public housing listings</a>
 
   if (session.status === 'loading' || session.status === 'error') return (
     <main className="session-screen">
