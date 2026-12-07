@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../utils/cn.js";
 const arrowButton =
-  "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center border border-primary/15 bg-card/95 text-primary-hover shadow-sm transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft";
+  "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-primary/15 bg-card/95 text-primary-hover shadow-sm transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 export function HeroGallery({
   photos = heroPhotos,
   label = "Kalaw photo gallery",
@@ -51,14 +51,14 @@ export function HeroGallery({
         }
       }}
       className={cn(
-        "relative flex w-full min-w-0 max-w-[34rem] flex-col gap-3 justify-self-center text-deep-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft md:justify-self-end",
+        "relative flex w-full min-w-0 max-w-[34rem] flex-col gap-3 justify-self-center text-deep-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:justify-self-end",
         className,
       )}
     >
       <p id={instructionsId} className="sr-only">
         Use the left and right arrow keys, swipe the photo, or select a thumbnail to browse.
       </p>
-      <div className="overflow-hidden border border-card/80 bg-card text-foreground shadow-luxe">
+      <div className="overflow-hidden rounded-2xl border border-card/80 bg-card text-foreground shadow-luxe">
         <div id={photoId} className={cn("relative overflow-hidden bg-deep", aspectClassName)}>
           <AnimatePresence initial={false}>
             <motion.img
@@ -102,7 +102,7 @@ export function HeroGallery({
               aria-label="Expand current gallery photo"
               aria-haspopup="dialog"
               onClick={() => onOpenPhoto(index)}
-              className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full border border-white/35 bg-catalog-forest/60 text-white backdrop-blur-sm transition-colors hover:bg-catalog-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft"
+              className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full border border-white/35 bg-catalog-forest/60 text-white backdrop-blur-sm transition-colors hover:bg-catalog-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <Maximize2 aria-hidden="true" className="size-5" />
             </button>
@@ -168,10 +168,10 @@ export function HeroGallery({
               aria-controls={photoId}
               onClick={() => setActive(photoIndex)}
               className={cn(
-                "relative aspect-[4/3] min-h-11 max-h-20 overflow-hidden border bg-deep transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft",
+                "relative aspect-[4/3] min-h-11 max-h-20 overflow-hidden rounded-lg border bg-deep transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 index === photoIndex
-                  ? "border-deep-foreground"
-                  : "border-deep-foreground/25 opacity-70 hover:opacity-100",
+                  ? "border-primary ring-1 ring-primary/40"
+                  : "border-deep-foreground/30 opacity-75 hover:opacity-100",
                 thumbnailLayout === "strip" && "w-24 shrink-0 sm:w-28",
               )}
             >

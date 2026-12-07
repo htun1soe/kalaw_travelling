@@ -42,6 +42,11 @@ export function Navbar({
     setSearchOpen(false);
   }, [pathname]);
   useEffect(() => {
+    const onOpenSearch = () => setSearchOpen(true);
+    window.addEventListener("kalaw:open-search", onOpenSearch);
+    return () => window.removeEventListener("kalaw:open-search", onOpenSearch);
+  }, []);
+  useEffect(() => {
     if (!searchOpen) return;
     const onKeyDown = (e) => {
       if (e.key === "Escape") setSearchOpen(false);
@@ -59,14 +64,10 @@ export function Navbar({
   return (
     <>
       <header
-        style={{
-          backgroundColor: transparentMode ? "transparent" : "#ffffff",
-          color: transparentMode ? "#ffffff" : "#1f3a2e",
-        }}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
+          "fixed inset-x-0 top-0 z-50 transition-colors duration-250",
           transparentMode
-            ? "bg-transparent text-white"
+            ? "bg-navbar-shade text-foreground"
             : "border-b border-border bg-white text-catalog-forest shadow-xs",
         )}
       >
@@ -74,11 +75,7 @@ export function Navbar({
           <Link
             to="/"
             onClick={closeMenu}
-            style={{ color: transparentMode ? "#ffffff" : "#1f3a2e" }}
-            className={cn(
-              "shrink-0 whitespace-nowrap font-serif text-xl font-semibold tracking-tight sm:text-2xl",
-              transparentMode ? "text-white" : "text-catalog-forest",
-            )}
+            className="shrink-0 whitespace-nowrap font-serif text-xl font-semibold tracking-tight text-primary-hover sm:text-2xl"
           >
             Kalaw Travel
           </Link>
@@ -97,14 +94,11 @@ export function Navbar({
                 }}
                 className={navLinkClass}
                 activeProps={{
-                  className: transparentMode
-                    ? "border-white font-medium text-white"
-                    : "border-primary font-medium text-catalog-forest",
+                  className: "border-primary font-medium text-primary-hover",
                 }}
                 inactiveProps={{
-                  className: transparentMode
-                    ? "border-transparent text-white/85 hover:border-white/60 hover:text-white"
-                    : "border-transparent text-catalog-forest/80 hover:border-primary/50 hover:text-catalog-forest",
+                  className:
+                    "border-transparent text-catalog-forest/85 hover:border-primary/50 hover:text-primary-hover",
                 }}
               >
                 {labelFor(item)}
@@ -118,14 +112,10 @@ export function Navbar({
               onClick={() => setSearchOpen((open) => !open)}
               aria-label={searchOpen ? "Close search" : "Open search"}
               aria-expanded={searchOpen}
-              style={{
-                borderColor: transparentMode ? "rgba(255,255,255,0.6)" : undefined,
-                color: transparentMode ? "#ffffff" : "#1f3a2e",
-              }}
               className={cn(
                 "inline-flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors",
                 transparentMode
-                  ? "border-white/60 bg-transparent text-white hover:border-white hover:bg-white/10"
+                  ? "border-input bg-card/80 text-primary-hover hover:border-primary hover:bg-card"
                   : "border-input bg-white text-catalog-forest hover:border-primary",
               )}
             >
@@ -136,15 +126,10 @@ export function Navbar({
               type="button"
               onClick={toggleLang}
               aria-label="Switch language between English and Burmese"
-              style={{
-                borderColor: transparentMode ? "rgba(255,255,255,0.6)" : undefined,
-                color: transparentMode ? "#ffffff" : "#1f3a2e",
-                backgroundColor: transparentMode ? "transparent" : "#ffffff",
-              }}
               className={cn(
                 "inline-flex min-h-10 shrink-0 items-center gap-1 rounded-sm border px-2 text-xs whitespace-nowrap transition-colors sm:gap-1.5 sm:px-2.5",
                 transparentMode
-                  ? "border-white/60 bg-transparent text-white hover:border-white hover:bg-white/10"
+                  ? "border-input bg-card/80 text-primary-hover hover:border-primary hover:bg-card"
                   : "border-input bg-white text-catalog-forest hover:border-primary",
               )}
             >
@@ -172,7 +157,7 @@ export function Navbar({
               to={user ? "/profile" : "/auth"}
               onClick={closeMenu}
               aria-label={user ? t.nav.profile : t.nav.signIn}
-              className="hidden min-h-10 shrink-0 items-center gap-2 rounded-sm bg-primary px-4 text-xs font-medium tracking-wide whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary-hover sm:inline-flex"
+              className="hidden min-h-10 shrink-0 items-center gap-2 rounded-sm border border-primary/25 bg-primary/10 px-3.5 text-xs font-medium tracking-wide whitespace-nowrap text-catalog-forest transition-colors duration-250 hover:bg-primary/20 sm:inline-flex"
             >
               <User aria-hidden="true" className="size-3.5" />
               <span className="max-w-24 truncate">

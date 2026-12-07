@@ -162,7 +162,7 @@ export function TrendingGallery({ items = trendingDestinations } = {}) {
       className="trending-gallery mt-16 w-full overflow-x-clip rounded-2xl bg-secondary text-foreground sm:mt-20"
       aria-labelledby="trending-gallery-heading"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8 sm:py-12">
+      <div className="w-full px-5 py-10 sm:px-8 sm:py-12">
         <motion.header
           className="max-w-2xl"
           initial={prefersReducedMotion ? "visible" : "hidden"}
@@ -172,7 +172,7 @@ export function TrendingGallery({ items = trendingDestinations } = {}) {
         >
           <motion.h3
             id="trending-gallery-heading"
-            className="text-4xl md:text-[2.4rem] font-semibold tracking-tight text-foreground"
+            className="text-3xl md:text-4xl font-medium tracking-tight text-foreground"
             variants={prefersReducedMotion ? undefined : blurRevealVariants}
           >
             Trending
@@ -274,13 +274,13 @@ export function TrendingGallery({ items = trendingDestinations } = {}) {
 
                     <div className="min-w-0">
                       <span
-                        className="block mb-4 text-xs md:text-sm font-medium text-primary-hover"
+                        className="block mb-3 text-xs md:text-sm font-medium text-primary-hover"
                         aria-hidden="true"
                       >
                         {String(index + 1).padStart(2, "0")} /{" "}
                         {String(items.length).padStart(2, "0")}
                       </span>
-                      <h4 className="text-3xl md:text-[2.4rem] font-semibold tracking-tight text-foreground">
+                      <h4 className="text-2xl md:text-3xl font-medium tracking-tight text-foreground">
                         {item.title}
                       </h4>
                       <p className="my-4 md:my-6 text-base md:text-lg text-muted-foreground">

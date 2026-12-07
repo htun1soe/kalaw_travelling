@@ -1,8 +1,8 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 /**
- * Bottom controls for the hero slider: 48px prev/next buttons,
- * thin white progress line, and large serif slide number.
+ * Bottom controls for the hero slider: prev/next buttons (hidden on small touch screens),
+ * railway-inspired progress track, lightweight serif counter with total, and scroll cue.
  */
 export function HeroControls({
   activeIndex,
@@ -12,8 +12,10 @@ export function HeroControls({
   onNext,
   prevLabel = "Previous slide",
   nextLabel = "Next slide",
+  scrollLabel = "Scroll",
 }) {
-  const formattedNumber = String(activeIndex + 1).padStart(2, "0");
+  const formattedCurrent = String(activeIndex + 1).padStart(2, "0");
+  const formattedTotal = String(total).padStart(2, "0");
 
   return (
     <div className="kalaw-hero__controls">
@@ -36,6 +38,7 @@ export function HeroControls({
         </button>
       </div>
 
+      {/* Railway-inspired track divider + progress fill */}
       <div aria-hidden="true" className="kalaw-hero__progress-track">
         <div
           className="kalaw-hero__progress-fill"
@@ -43,12 +46,26 @@ export function HeroControls({
         />
       </div>
 
-      <p
-        aria-label={`Slide ${activeIndex + 1} of ${total}`}
-        className="kalaw-hero__counter font-serif"
-      >
-        {formattedNumber}
-      </p>
+      <div className="kalaw-hero__controls-right">
+        <p
+          aria-label={`Slide ${activeIndex + 1} of ${total}`}
+          className="kalaw-hero__counter-wrap"
+        >
+          <span className="kalaw-hero__counter font-serif">
+            {formattedCurrent}
+          </span>
+          <span className="kalaw-hero__counter-total">/{formattedTotal}</span>
+        </p>
+
+        <a
+          href="#explore"
+          aria-label="Scroll to Explore Kalaw"
+          className="kalaw-hero__scroll-cue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <span>{scrollLabel}</span>
+          <ChevronDown aria-hidden="true" className="size-3.5" />
+        </a>
+      </div>
     </div>
   );
 }

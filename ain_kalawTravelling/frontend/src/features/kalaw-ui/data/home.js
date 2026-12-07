@@ -56,6 +56,6 @@ export const searchCategories = [
   ["dining", "Dining"],
   ["rentals", "Rentals"],
 ];
-export const sectionTitle = "text-[clamp(2.7rem,5.6vw,4.5rem)] text-catalog-forest";
+export const sectionTitle = "text-[clamp(2.125rem,5.6vw,4.5rem)] text-catalog-forest";
 export const textLink =
   "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-primary/50 bg-card px-3 text-xs font-bold text-primary-hover hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition-colors sm:px-5 sm:text-sm";

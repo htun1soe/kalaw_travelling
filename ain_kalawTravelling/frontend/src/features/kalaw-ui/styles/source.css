@@ -11,9 +11,9 @@
 /* Shared colors for mountain photography, pale sage surfaces, and fern controls. */
 
 @theme inline {
-  --font-serif: "Cormorant Garamond", "Noto Sans Myanmar", Georgia, serif;
+  --font-serif: "Lora", "Noto Sans Myanmar", Georgia, serif;
   --font-catalog: "DM Sans", "Noto Sans Myanmar", system-ui, sans-serif;
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-display: "Lora", "Noto Sans Myanmar", Georgia, serif;
   --font-sans: "Karla", "Noto Sans Myanmar", ui-sans-serif, system-ui, sans-serif;
 
   --color-catalog-forest: var(--navy-900);
@@ -397,7 +397,7 @@
 .kalaw-ui[lang="my"] .catalog-content h4,
 .kalaw-ui[lang="my"] .catalog-content .font-serif,
 .kalaw-ui[lang="my"] .catalog-content .font-editorial {
-  font-family: "Noto Sans Myanmar", "Padauk", "Cormorant Garamond", sans-serif !important;
+  font-family: "Noto Sans Myanmar", "Padauk", "Lora", sans-serif !important;
   letter-spacing: 0 !important;
   font-weight: 600;
   padding-block: 0.08em;

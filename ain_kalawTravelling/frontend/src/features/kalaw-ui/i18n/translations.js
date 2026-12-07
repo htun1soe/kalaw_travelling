@@ -30,6 +30,9 @@ export const TRANSLATIONS = {
       savedLocation: "Location saved",
       previousSlide: "Previous slide",
       nextSlide: "Next slide",
+      searchPrompt: "Search pine trails or Shan noodles",
+      seeMap: "See the map",
+      scrollHint: "Scroll",
       slides: {
         "pine-forest-trails": {
           region: "Shan State",
@@ -468,6 +471,9 @@ export const TRANSLATIONS = {
       savedLocation: "သိမ်းဆည်းပြီးပါပြီ",
       previousSlide: "ယခင်ပုံ",
       nextSlide: "နောက်ပုံ",
+      searchPrompt: "ထင်းရှူးတောလမ်း သို့မဟုတ် ရှမ်းခေါက်ဆွဲ ရှာဖွေပါ",
+      seeMap: "မြေပုံကြည့်ရန်",
+      scrollHint: "အောက်သို့",
       slides: {
         "pine-forest-trails": {
           region: "ရှမ်းပြည်နယ်",

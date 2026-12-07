@@ -12,8 +12,8 @@
   min-height: 185px;
   overflow: hidden;
   border-radius: 1.25rem;
-  background-color: #163024;
-  color: #ffffff;
+  background-color: var(--deep);
+  color: var(--deep-foreground);
   text-decoration: none;
 }
 
@@ -89,9 +89,9 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(15, 38, 27, 0.92) 0%,
-    rgba(15, 38, 27, 0.45) 50%,
-    rgba(15, 38, 27, 0.14) 100%
+    var(--shade-dense) 0%,
+    var(--shade-medium) 50%,
+    var(--shade-soft) 100%
   );
   pointer-events: none;
 }
@@ -110,7 +110,7 @@
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--deep-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -118,8 +118,8 @@
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
-  background-color: #d98b8b;
-  color: #241010;
+  background-color: var(--accent);
+  color: var(--accent-foreground);
   padding: 0.2rem 0.6rem;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -140,7 +140,7 @@
   font-size: 1.125rem;
   line-height: 1.15;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--deep-foreground);
 }
 
 .explore-bento-tile--large .explore-bento-tile__title {
@@ -180,11 +180,17 @@
   margin-top: 0.35rem;
   font-size: 0.875rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--deep-muted);
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .explore-bento-tile__desc {
+    -webkit-line-clamp: 2;
+  }
 }
 
 .explore-bento-tile__arrow {
@@ -195,17 +201,17 @@
   width: 40px;
   height: 40px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--deep-foreground) 45%, transparent);
+  background-color: color-mix(in srgb, var(--deep-foreground) 14%, transparent);
+  color: var(--deep-foreground);
   transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
 }
 
 .explore-bento-tile:hover .explore-bento-tile__arrow,
 .explore-bento-tile:focus-visible .explore-bento-tile__arrow {
-  background-color: #d98b8b;
-  border-color: #d98b8b;
-  color: #241010;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {

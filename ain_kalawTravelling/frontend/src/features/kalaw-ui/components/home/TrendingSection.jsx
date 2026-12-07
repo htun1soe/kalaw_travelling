@@ -67,7 +67,7 @@ export function TrendingSection({
         <motion.h2
           {...reveal}
           id="explore-heading"
-          className={cn(sectionTitle, "text-[clamp(2.125rem,5.6vw,4.5rem)]")}
+          className={sectionTitle}
         >
           {title}
         </motion.h2>

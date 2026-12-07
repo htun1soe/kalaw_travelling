@@ -9,6 +9,7 @@ export const heroPhotos = [
   {
     id: "pine-forest-trails",
     src: IMG_PINE_TRAIL,
+    objectPosition: "62% center",
     title: "Pine forest trails",
     region: "Shan State",
     description:
@@ -18,6 +19,7 @@ export const heroPhotos = [
   {
     id: "highland-pagodas",
     src: IMG_PAGODA_VIEWPOINT,
+    objectPosition: "60% 42%",
     title: "Highland pagodas",
     region: "Thein Taung",
     description:
@@ -27,6 +29,7 @@ export const heroPhotos = [
   {
     id: "kalaw-railway-station",
     src: IMG_HERITAGE_STATION,
+    objectPosition: "56% 45%",
     title: "Kalaw railway station",
     region: "Heritage Quarter",
     description:
@@ -36,6 +39,7 @@ export const heroPhotos = [
   {
     id: "a-stay-in-the-hills",
     src: IMG_CEDAR_CABINS,
+    objectPosition: "58% 45%",
     title: "A stay in the hills",
     region: "Pine Ridge",
     description:
@@ -45,6 +49,7 @@ export const heroPhotos = [
   {
     id: "shan-food-tea",
     src: IMG_SHAN_NOODLES,
+    objectPosition: "55% 50%",
     title: "Shan food & tea",
     region: "Town Market",
     description:

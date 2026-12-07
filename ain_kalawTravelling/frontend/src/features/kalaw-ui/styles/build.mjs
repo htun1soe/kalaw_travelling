@@ -56,7 +56,7 @@ css.walkDecls((declaration) => {
 });
 
 const fonts =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Karla:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Karla:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap";
 await fs.writeFile(
   path.join(rootDirectory, "styles.css"),
   '@import url("' +

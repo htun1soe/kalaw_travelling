@@ -11,36 +11,71 @@
   outline: none;
 }
 
-.kalaw-hero__bg {
+.kalaw-hero__bg-layer {
   position: absolute;
   inset: 0;
   z-index: -20;
+}
+
+.kalaw-hero__bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  opacity: 0;
+  transition: opacity 700ms ease-in-out;
+  pointer-events: none;
 }
 
+.kalaw-hero__bg--active {
+  opacity: 1;
+}
+
+/* Subtle top gradient for navbar legibility */
+.kalaw-hero__shade-top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 26%;
+  z-index: -10;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 20, 15, 0.56) 0%,
+    rgba(10, 20, 15, 0.18) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Left gradient protecting editorial copy without over-darkening the photo */
 .kalaw-hero__shade-left {
   position: absolute;
   inset: 0;
   z-index: -10;
   background: linear-gradient(
     to right,
-    rgba(0, 0, 0, 0.74) 0%,
-    rgba(0, 0, 0, 0.4) 45%,
-    rgba(0, 0, 0, 0.1) 100%
+    rgba(10, 20, 15, 0.72) 0%,
+    rgba(10, 20, 15, 0.36) 44%,
+    rgba(10, 20, 15, 0.06) 76%,
+    transparent 100%
   );
   pointer-events: none;
 }
 
+/* Bottom gradient blending smoothly toward the next section */
 .kalaw-hero__shade-bottom {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 45%;
+  height: 40%;
   z-index: -10;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 100%);
+  background: linear-gradient(
+    to top,
+    rgba(10, 20, 15, 0.78) 0%,
+    rgba(10, 20, 15, 0.34) 55%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
@@ -48,25 +83,40 @@
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding: 7rem 1.5rem 1.5rem;
+  padding: clamp(4.75rem, 8vh, 7.5rem) 1.25rem 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: clamp(1rem, 2.2vh, 1.75rem);
 }
 
 .kalaw-hero__copy {
-  max-width: 34rem;
+  max-width: 35rem;
+}
+
+@keyframes heroFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kalaw-hero__copy-animated {
+  animation: heroFadeRise 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kalaw-hero__dash {
   width: 32px;
   height: 2px;
   background-color: #ffffff;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .kalaw-hero__region {
-  font-size: 0.8125rem;
+  font-size: clamp(0.7rem, 0.9vw, 0.8125rem);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -74,18 +124,25 @@
 }
 
 .kalaw-hero__title {
-  margin-top: 0.65rem;
-  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  margin-top: 0.45rem;
+  font-size: clamp(2.15rem, 4.4vw, 4.35rem);
   line-height: 1.04;
   font-weight: 600;
   color: #ffffff;
   max-width: 40rem;
 }
 
+.kalaw-hero__subtitle-my {
+  margin-top: 0.4rem;
+  font-size: clamp(0.875rem, 1.15vw, 1rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
 .kalaw-hero__desc {
-  margin-top: 1rem;
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  margin-top: 0.65rem;
+  font-size: clamp(0.9rem, 1.05vw, 1.025rem);
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.86);
   max-width: 28rem;
   display: -webkit-box;
@@ -94,56 +151,92 @@
   overflow: hidden;
 }
 
+/* Visible search pill inside the hero */
+.kalaw-hero__search-pill {
+  margin-top: clamp(0.85rem, 1.8vh, 1.35rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 24rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background-color: rgba(15, 28, 21, 0.48);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.kalaw-hero__search-pill:hover {
+  background-color: rgba(15, 28, 21, 0.68);
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+.kalaw-hero__search-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* CTA hierarchy: primary solid forest green + quieter secondary map link */
 .kalaw-hero__actions {
-  margin-top: 1.75rem;
+  margin-top: clamp(0.85rem, 1.8vh, 1.35rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
-.kalaw-hero__bookmark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background-color: #2f6b4f;
-  color: #ffffff;
-  border: none;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-}
-
-.kalaw-hero__bookmark:hover {
-  background-color: #24543d;
-}
-
-.kalaw-hero__pill {
+.kalaw-hero__cta-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0 1.25rem;
+  padding: 0 1.4rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  background-color: rgba(0, 0, 0, 0.18);
+  background-color: #2f6b4f;
+  border: 1px solid #3c8362;
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
-.kalaw-hero__pill:hover {
-  background-color: rgba(255, 255, 255, 0.16);
+.kalaw-hero__cta-primary:hover {
+  background-color: #265840;
+}
+
+.kalaw-hero__cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.35rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.kalaw-hero__cta-secondary:hover {
+  color: #ffffff;
   border-color: #ffffff;
 }
 
+/* Horizontal preview card row */
 .kalaw-hero__cards-wrap {
   width: 100%;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
 
@@ -154,35 +247,29 @@
 .kalaw-hero__cards-track {
   display: flex;
   align-items: flex-end;
-  gap: 1rem;
-  transition: transform 450ms ease-out;
+  gap: clamp(0.75rem, 1.2vw, 1rem);
 }
 
 .kalaw-hero__card {
   position: relative;
   flex-shrink: 0;
-  width: 160px;
-  height: 225px;
+  scroll-snap-align: start;
+  width: clamp(128px, 34vw, 168px);
+  height: clamp(162px, 42vw, 224px);
   border-radius: 1rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   padding: 0;
   text-align: left;
   cursor: pointer;
-  opacity: 0.86;
-  transition: transform 300ms ease, opacity 300ms ease, border-color 300ms ease;
+  opacity: 0.9;
+  transition: transform 280ms ease, opacity 280ms ease, border-color 280ms ease;
 }
 
 .kalaw-hero__card:hover {
   opacity: 1;
-}
-
-.kalaw-hero__card--active {
-  width: 180px;
-  height: 255px;
-  border: 2px solid #ffffff;
-  opacity: 1;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-3px);
 }
 
 .kalaw-hero__card-img {
@@ -195,7 +282,12 @@
 .kalaw-hero__card-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+  background: linear-gradient(
+    to top,
+    rgba(10, 20, 15, 0.85) 0%,
+    rgba(10, 20, 15, 0.22) 52%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
@@ -203,14 +295,14 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  padding: 0.875rem;
+  padding: 0.85rem;
 }
 
 .kalaw-hero__card-dash {
   width: 16px;
   height: 2px;
   background-color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .kalaw-hero__card-region {
@@ -223,40 +315,41 @@
 .kalaw-hero__card-title {
   display: block;
   margin-top: 0.15rem;
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   line-height: 1.25;
   font-weight: 600;
   color: #ffffff;
 }
 
+/* Bottom controls & railway-inspired track */
 .kalaw-hero__controls {
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding: 0.75rem 1.5rem 3.25rem;
+  padding: 0.5rem 1.25rem clamp(1.25rem, 2.5vh, 2.5rem);
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .kalaw-hero__nav-btns {
-  display: flex;
+  display: none;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .kalaw-hero__nav-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background-color: rgba(10, 20, 15, 0.24);
   color: #ffffff;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .kalaw-hero__nav-btn:hover {
@@ -264,11 +357,18 @@
   border-color: #ffffff;
 }
 
+/* Railway-inspired track line with subtle sleeper tick motif */
 .kalaw-hero__progress-track {
   position: relative;
   flex: 1;
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.3);
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.34) 0px,
+    rgba(255, 255, 255, 0.34) 10px,
+    rgba(255, 255, 255, 0.14) 10px,
+    rgba(255, 255, 255, 0.14) 16px
+  );
   overflow: hidden;
 }
 
@@ -278,45 +378,107 @@
   transition: width 100ms linear;
 }
 
-.kalaw-hero__counter {
-  font-size: 3rem;
-  line-height: 1;
-  font-weight: 600;
-  color: #ffffff;
+.kalaw-hero__controls-right {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.kalaw-hero__counter-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
   font-variant-numeric: tabular-nums;
 }
 
-/* Desktop layout matching the Globe Express composition */
+.kalaw-hero__counter {
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.kalaw-hero__counter-total {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.kalaw-hero__scroll-cue {
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.kalaw-hero__scroll-cue:hover {
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .kalaw-hero__body {
+    padding: clamp(5.5rem, 9vh, 7.5rem) 1.5rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .kalaw-hero__nav-btns {
+    display: flex;
+  }
+
+  .kalaw-hero__controls {
+    padding: 0.65rem 1.5rem clamp(1.5rem, 3vh, 2.75rem);
+    gap: 1.5rem;
+  }
+
+  .kalaw-hero__scroll-cue {
+    display: inline-flex;
+  }
+}
+
+/* Desktop two-sided composition optimized for 1366x768, 1440x800, 1920x1080 */
 @media (min-width: 1024px) {
   .kalaw-hero__body {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 3rem;
-    padding-top: 8rem;
-    padding-bottom: 1.5rem;
+    gap: clamp(2rem, 3vw, 3.5rem);
+    padding-top: clamp(5.5rem, 10vh, 8rem);
+    padding-bottom: clamp(0.75rem, 1.5vh, 1.25rem);
     padding-right: 0;
   }
 
   .kalaw-hero__copy {
-    flex: 0 0 42%;
-    padding-bottom: 0.75rem;
+    flex: 0 0 43%;
+    min-height: clamp(250px, 34vh, 330px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 0.5rem;
   }
 
   .kalaw-hero__cards-wrap {
-    flex: 1 1 58%;
+    flex: 1 1 57%;
     min-width: 0;
     overflow: hidden;
   }
 
   .kalaw-hero__card {
-    width: 175px;
-    height: 245px;
+    width: clamp(142px, 12vw, 178px);
+    height: clamp(192px, 26vh, 248px);
   }
+}
 
-  .kalaw-hero__card--active {
-    width: 195px;
-    height: 275px;
+/* Very short mobile viewports: hide description to keep primary CTA above the fold */
+@media (max-width: 639px) and (max-height: 660px) {
+  .kalaw-hero__desc {
+    display: none;
   }
 }
 
@@ -326,7 +488,7 @@
 }
 
 .kalaw-hero[data-lang="my"] .kalaw-hero__title {
-  font-size: clamp(1.75rem, 5.5vw, 3.75rem);
+  font-size: clamp(1.65rem, 3.8vw, 3.5rem);
   line-height: 1.25;
 }
 
@@ -340,16 +502,13 @@
   line-height: 1.35;
 }
 
-@media (min-width: 768px) {
-  .kalaw-hero[data-lang="my"] .kalaw-hero__desc {
-    font-size: 1rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .kalaw-hero__cards-track,
+  .kalaw-hero__bg,
+  .kalaw-hero__copy-animated,
   .kalaw-hero__card,
-  .kalaw-hero__progress-fill {
+  .kalaw-hero__progress-fill,
+  .kalaw-hero__cta-primary {
     transition: none;
+    animation: none;
   }
 }
