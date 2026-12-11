@@ -8,11 +8,11 @@ Each group is a database. An arrow points from a foreign key to its referenced c
 
 ```mermaid
 flowchart LR
-    subgraph db0["kalaw_db"]
+    subgraph db0["my_project_db"]
         t1["housing"]
         t0["housing_contact"]
         t2["housing_images"]
-        other0["cache · cache_locks<br/>failed_jobs · home_page_views<br/>job_batches · jobs<br/>migrations · password_reset_tokens<br/>personal_access_tokens · sessions<br/>users"]
+        other0["cache · cache_locks<br/>failed_jobs · home_page_views<br/>job_batches · jobs<br/>migrations · password_reset_tokens<br/>sessions · users"]
     end
     subgraph db1["kalaw_admins"]
         other1["super_admin"]
@@ -23,7 +23,7 @@ flowchart LR
 
 PK = primary key. FK = foreign key.
 
-## `kalaw_db` · 14 tables
+## `my_project_db` · 13 tables
 
 ### `cache`
 
@@ -90,7 +90,7 @@ PK = primary key. FK = foreign key.
 | `created_at` | `timestamp` | Yes |  |
 | `updated_at` | `timestamp` | Yes |  |
 
-`housing_id` → `kalaw_db.housing (id)` · ON DELETE CASCADE
+`housing_id` → `my_project_db.housing (id)` · ON DELETE CASCADE
 
 ### `housing_images`
 
@@ -102,7 +102,7 @@ PK = primary key. FK = foreign key.
 | `created_at` | `timestamp` | Yes |  |
 | `updated_at` | `timestamp` | Yes |  |
 
-`housing_id` → `kalaw_db.housing (id)` · ON DELETE CASCADE
+`housing_id` → `my_project_db.housing (id)` · ON DELETE CASCADE
 
 ### `job_batches`
 
@@ -146,21 +146,6 @@ PK = primary key. FK = foreign key.
 | `email` | `varchar(255)` | No | PK |
 | `token` | `varchar(255)` | No |  |
 | `created_at` | `timestamp` | Yes |  |
-
-### `personal_access_tokens`
-
-| Column | SQL type | Nullable | Key |
-| --- | --- | --- | --- |
-| `id` | `bigint(20) unsigned` | No | PK |
-| `tokenable_type` | `varchar(255)` | No |  |
-| `tokenable_id` | `bigint(20) unsigned` | No |  |
-| `name` | `text` | No |  |
-| `token` | `varchar(64)` | No |  |
-| `abilities` | `text` | Yes |  |
-| `last_used_at` | `timestamp` | Yes |  |
-| `expires_at` | `timestamp` | Yes |  |
-| `created_at` | `timestamp` | Yes |  |
-| `updated_at` | `timestamp` | Yes |  |
 
 ### `sessions`
 

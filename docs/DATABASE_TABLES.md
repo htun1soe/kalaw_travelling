@@ -2,7 +2,7 @@
 
 Each entry describes what one row represents and how Laravel uses it. For column types and keys, see the [schema diagram and column reference](DATABASE_SCHEMA.md).
 
-## `kalaw_db`
+## `my_project_db`
 
 The default Laravel connection stores the content visitors can browse, regular user accounts, and the tables used by Laravel’s session, cache, queue, and migration tools.
 
@@ -19,7 +19,6 @@ The default Laravel connection stores the content visitors can browse, regular u
 | `jobs` | One queued task awaiting a database queue worker. The worker reserves an available row, increments its attempts, and removes it after success or releases it for retry. The example local setup uses this queue driver. |
 | `migrations` | Laravel records each applied migration name and batch here. The migrator checks this history before applying changes and uses batch numbers to select migrations for rollback. A migration can change several tables or use the admin connection. |
 | `password_reset_tokens` | The password broker matches `password_reset_tokens.email` to `users.email` in application code. When it issues a reset, it stores the token hash and creation time. When the user submits the token, the broker checks the hash and expiry. |
-| `personal_access_tokens` | Legacy Sanctum table present on older development volumes. Each token has an owner identified by `tokenable_type` and `tokenable_id`, a token hash, and optional abilities and expiry. Fresh migrations omit this table. Dashboard sign-in uses sessions. |
 | `sessions` | With the database session driver, Laravel reads and writes a session payload by session ID and tracks its last activity. For the regular web guard, the optional `user_id` can hold `users.id`. MariaDB leaves this association to Laravel. The example local setup uses file sessions. |
 | `users` | One regular application account. Laravel’s `web` guard retrieves these accounts through the User model. The email identifies the account for password resets. The dashboard has its own account provider. |
 
@@ -37,7 +36,7 @@ Each row is a constraint enforced by MariaDB. The last two columns describe what
 
 | Child table and columns | Parent table and columns | On update | On delete |
 | --- | --- | --- | --- |
-| `kalaw_db.housing_contact (housing_id)` | `kalaw_db.housing (id)` | RESTRICT | CASCADE |
-| `kalaw_db.housing_images (housing_id)` | `kalaw_db.housing (id)` | RESTRICT | CASCADE |
+| `my_project_db.housing_contact (housing_id)` | `my_project_db.housing (id)` | RESTRICT | CASCADE |
+| `my_project_db.housing_images (housing_id)` | `my_project_db.housing (id)` | RESTRICT | CASCADE |
 
 See the [database developer guide](DATABASE.md#keep-the-documentation-current) for refresh instructions and how to document a new table.
